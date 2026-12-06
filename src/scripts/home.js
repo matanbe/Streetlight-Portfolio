@@ -282,7 +282,7 @@ page.innerHTML =
      <div class="ab-in">
        <div class="rv idx fil">About</div>
        <h2 class="rv fil">Hey there, I’m Matan, and I run Streetlight.</h2>
-       <p class="rv sub fil">12 years of designing, directing and building digital products with a mix of creativity, fun and professional attitude. I take pride in my work, and so do my clients.</p>
+       <p class="rv sub fil">Streetlight is an independent design studio in Israel, designing products, websites and brands for startups, enterprises, nonprofits and anyone who values high quality design.</p>
        <div class="ab-cta rv"><a class="fx solid ab-btn" href="#contact" data-nav="contact"><span class="l-txt">Let’s Collab</span><span class="l-arr"><i>→</i><i>→</i></span></a><a class="fx ghost ab-btn ab-more" href="/about"><span class="l-txt">Read more</span><span class="l-arr"><i>→</i><i>→</i></span></a></div>
      </div>
    </section>
