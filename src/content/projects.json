@@ -135,25 +135,6 @@
     "chapters": []
   },
   {
-    "id": "intent",
-    "name": "Intent",
-    "industry": "Defense tech",
-    "year": "2025",
-    "disciplines": [
-      "Branding",
-      "Marketing"
-    ],
-    "lines": [],
-    "services": [],
-    "live": null,
-    "hasCase": false,
-    "heroOrder": null,
-    "moreOrder": null,
-    "about": null,
-    "outcome": null,
-    "chapters": []
-  },
-  {
     "id": "cryohexagon",
     "name": "Cryohexagon",
     "industry": "Healthcare",
