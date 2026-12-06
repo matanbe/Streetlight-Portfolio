@@ -53,18 +53,25 @@ html[data-theme="dusk"] #sky{opacity:1}
      padding:18px var(--gut) 14px;background:linear-gradient(var(--bg) 60%,transparent)}
 html[data-theme="dusk"] #top{background:transparent}
 #top a{color:var(--ink);text-decoration:none}
-#top nav{display:flex;gap:20px;align-items:center;margin-top:1.5px}
-#top nav a:not(#contact):hover,#top nav a[aria-current="page"]:not(#contact){color:var(--acc)}
+/* the menu: boxes joined like the filter chips; the fill is red and enters from the side the pointer came in */
+#top nav{display:flex;gap:0;align-items:center;margin-top:-4px}
+#top nav a{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--ink);padding:5px 12px;margin-inline-end:-1px;background:var(--bg);transition:color .45s var(--ease),border-color .45s var(--ease)}
+#top nav a:last-child{margin-inline-end:0}
+#top nav a:not(#contact)::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:var(--o,left);transition:transform .45s var(--ease);z-index:-1}
+#top nav a[aria-current="page"]:not(#contact){color:var(--acc)}
+#top nav a:not(#contact):hover{color:#fff;border-color:var(--acc);z-index:1}
+#top nav a:not(#contact):hover::before{transform:scaleX(1)}
+html[data-theme="dusk"] #top nav a:not(#contact):hover{color:var(--bg)}
 #top .brand{display:flex;align-items:flex-start;gap:40px}
 #top .b-txt{display:flex;align-items:center;gap:14px}
 #top .tagline{font-size:11px;line-height:1.4;color:var(--tag);margin:0;position:relative;top:6px}
 html.deep body::before{content:'';position:fixed;inset:0;z-index:4899;background:var(--bg);animation:deepOff 0s 4s forwards}   /* safety: never cover the page for long */
 @keyframes deepOff{to{visibility:hidden}}
-#contact{position:relative;top:3px;margin-top:-6px;z-index:7000;border:1px solid var(--ink);padding:8px 18px;border-radius:999px;background:var(--ink);color:var(--bg) !important}
+#top nav a#contact,#contact{position:relative;z-index:7000;border:1px solid var(--ink);padding:5px 12px;border-radius:0;background:var(--ink);color:var(--bg) !important}
 #contact .l-txt{color:var(--bg)}
 #contact:hover{border-color:var(--acc)}
 html[data-theme="dusk"] #contact:hover,html[data-theme="dusk"] #contact:hover .l-txt{color:var(--bg) !important}
-html[data-theme="dusk"] #contact,html[data-theme="dusk"] #about .ab-btn{background:#fff;border-color:#fff}
+html[data-theme="dusk"] #top nav a#contact,html[data-theme="dusk"] #about .ab-btn{background:#fff;border-color:#fff}
 
 /* the Streetlight wordmark (Lottie): the i turns into a streetlight on hover */
 .lt-logo{display:block;aspect-ratio:400/220;margin:-4px -2px}
@@ -101,7 +108,7 @@ html[data-theme="dusk"] .mn-dot{background:#ffc56a;border-color:#ffc56a;box-shad
   #top nav a:not(#contact){display:none}   /* phones: Contact stays, to the right of the burger */
   #top nav{gap:0}
   #top{justify-content:flex-start;align-items:center} #top .brand{margin-right:auto} #burger{margin:0}
-  #contact{padding:6px 14px;font-size:13px;margin-left:10px}
+  #contact{padding:5px 12px;font-size:13px;margin-left:10px}
 }
 @media (max-width:440px){ #top .tagline{display:none} }
 @media (max-width:800px){

@@ -3,7 +3,7 @@
 import { getSettings } from '../lib/cms';
 import logoStatic from '../assets/logo-static.svg?raw';   // the wordmark's first frame, so it's there on the first paint (the animated one replaces it)
 const { tagline, email } = await getSettings();
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const LINKS = [
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
