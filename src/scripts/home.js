@@ -991,6 +991,7 @@ const tailObs = new IntersectionObserver(es=>es.forEach(e=>{
 // URL updates via history (#project/slug), so browser back/forward and deep links work.
 const projEl = document.getElementById('project');
 const SLUG = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const PID = p => p.id || SLUG(p.name);   // the project's address: its Storyblok slug (a renamed project keeps its old one)
 const DUR = 1050, EASE = 'cubic-bezier(.76,0,.24,1)';
 let openIdx = -1, busy = false, skipPop = 0;
 // history can be locked down in sandboxed previews — never let it break the transition
@@ -1160,7 +1161,7 @@ async function openProject(i, push = true, direct = false){
     buildProject(i); projEl.classList.add('open'); projTop();
     dock(makeFlyer(i, projEl.querySelector('.hero-slot').getBoundingClientRect()));
     document.body.classList.add('in-project'); projEl.classList.add('bg');
-    if (push) hist('pushState', {p: i, ours: true}, '', '/work/' + SLUG(PROJECTS[i].name));
+    if (push) hist('pushState', {p: i, ours: true}, '', '/work/' + PID(PROJECTS[i]));
     projEl.querySelector('.p-intro').classList.add('fade-in');
     projEl.animate([{opacity: 0}, {opacity: 1}], {duration: 450, easing: 'ease'});
     await wait(120); projEl.classList.add('below', 'shown'); MAP.intro = performance.now(); drawMap(); CH.cur = -2; caseFx();
@@ -1175,7 +1176,7 @@ async function openProject(i, push = true, direct = false){
   cubes[i].wrap.style.visibility = 'hidden';
   document.body.classList.add('in-project');
   projEl.classList.add('bg');
-  if (push) hist('pushState', {p: i, ours: true}, '', '/work/' + SLUG(PROJECTS[i].name));
+  if (push) hist('pushState', {p: i, ours: true}, '', '/work/' + PID(PROJECTS[i]));
   intro.style.visibility = 'hidden';
   const tf = iRect ? textFlight(i, iRect, intro, false) : null;
   if (!iRect) intro.classList.add('fade-in');
@@ -1238,7 +1239,7 @@ async function toNextProject(j, frameEl, push = true){
   buildProject(j); projTop();
   projEl.querySelector('.p-intro').classList.add('fade-in');
   const to = projEl.querySelector('.hero-slot').getBoundingClientRect();
-  if (push) hist('pushState', {p: j, ours: true}, '', '/work/' + SLUG(PROJECTS[j].name));
+  if (push) hist('pushState', {p: j, ours: true}, '', '/work/' + PID(PROJECTS[j]));
   if (cubes[i]) cubes[i].wrap.style.visibility = ''; if (cubes[j]) cubes[j].wrap.style.visibility = 'hidden';
   // the next hero starts fully closed in its own slot, then opens from the top down
   const f = makeFlyer(j, to); f.style.clipPath = 'inset(0 0 100% 0)';
@@ -1291,7 +1292,7 @@ window.slOpenProject = name => { const i = PROJECTS.findIndex(p => p.name === na
 // deep link: #project/slug
 (function(){
   const m = location.hash.match(/^#project\/(.+)$/); if (!m) return;
-  const i = PROJECTS.findIndex(p => SLUG(p.name) === m[1]); if (i < 0){ document.documentElement.classList.remove('deep'); return; }
+  const i = PROJECTS.findIndex(p => PID(p) === m[1] || SLUG(p.name) === m[1]); if (i < 0){ document.documentElement.classList.remove('deep'); return; }
   hist('replaceState', {p: i}, '', '/work/' + m[1]);   // the shareable address
   requestAnimationFrame(() => openProject(i, false, true).then(() => setTimeout(() => document.documentElement.classList.remove('deep'), 500)));   // once the page has faded in fully
 })();
