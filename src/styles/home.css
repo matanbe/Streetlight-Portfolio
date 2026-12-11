@@ -676,6 +676,12 @@ html[data-theme="dusk"] .rolo .card.proj .qq,html[data-theme="dusk"] .rolo .card
 .p-sec.on .hd{color:var(--acc);white-space:normal}
 .p-sec .bd p{font-size:13px;line-height:1.6;color:var(--ink2);max-width:44ch;white-space:pre-line;padding:2px 0 12px;margin:0}
 .p-sec .bd a{font-size:12px;color:var(--ink)}
+/* a chapter's own live site: a small box like the menu, red fill on hover */
+.p-sec .bd a.s-live,.s-cap a.s-live{position:relative;overflow:hidden;isolation:isolate;display:inline-block;justify-self:start;margin:0 0 14px;padding:4px 10px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:12px;transition:color .45s var(--ease),border-color .45s var(--ease)}
+.p-sec .bd a.s-live::before,.s-cap a.s-live::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:var(--o,left);transition:transform .45s var(--ease);z-index:-1}
+.p-sec .bd a.s-live:hover,.s-cap a.s-live:hover{color:#fff;border-color:var(--acc)}
+.p-sec .bd a.s-live:hover::before,.s-cap a.s-live:hover::before{transform:scaleX(1)}
+.s-cap a.s-live{margin:6px 0 0}
 html[data-theme="dusk"] .p-sec .in,html[data-theme="dusk"] .p-sec .in::after,html[data-theme="dusk"] .p-top{background:var(--bg)}
 /* phones: no side layer — each section's title + text sits above its images */
 @media (max-width:800px){

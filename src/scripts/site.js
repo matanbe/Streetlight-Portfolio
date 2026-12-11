@@ -37,7 +37,7 @@ document.querySelectorAll('[data-logo]').forEach(initLogo);
 
 // ---------- buttons + chips: the fill enters from the side the pointer came in, leaves toward where it goes ----------
 {
-  const SEL = '.fx, .chips button, #top nav a, #contactPop .cf-budget button';
+  const SEL = '.fx, .chips button, #top nav a, a.s-live, #contactPop .cf-budget button';
   const side = (el, e) => { const r = el.getBoundingClientRect(); return e.clientX < r.left + r.width / 2 ? 'left' : 'right'; };
   ['pointerenter', 'pointerleave'].forEach(t => document.addEventListener(t, e => { const el = e.target; if (el.matches && el.matches(SEL)) el.style.setProperty('--o', side(el, e)); }, true));
 }

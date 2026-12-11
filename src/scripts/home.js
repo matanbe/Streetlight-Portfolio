@@ -1030,9 +1030,9 @@ function buildProject(i){
       const hs = sl.hs ? sl.hs.map((h, hi) => `<button class="hs" style="left:${h.x}%;top:${h.y}%;--k:${hi}" data-h="${hi}">${hi+1}</button>`).join('')
                          + `<svg class="hs-line" preserveAspectRatio="none"><path/></svg><div class="hs-card"></div><span class="hs-hint">Tap the numbers to explore</span>` : '';
       const media = sl.img ? (sl.img.video ? `<video class="s-media" src="${sl.img.url}" muted loop playsinline autoplay></video>` : `<img class="s-media" src="${sbm(sl.img.url, 1800)}" alt="${(sl.img.alt || sl.t || '').replace(/"/g, '&quot;')}" loading="lazy">`) : '';
-      const sec = sl.t && !sl.cont ? ` data-sec="${SEC.list.push({t: sl.t, p: sl.p || ''}) - 1}"` : '';
-      if (sl.b) return `<figure class="slide is-block b-${sl.b}" data-ch="${ci}" data-k="${k}"${sec}>${Blocks.html(sl)}${(sl.t || sl.p) && !sl.cont ? `<figcaption class="s-cap">${sl.t ? `<b>${sl.t}</b>` : ''}${sl.p ? `<span>${sl.p}</span>` : ''}</figcaption>` : ''}</figure>`;
-      return `<figure class="slide${sl.img ? ' has-media' : ''}" data-ch="${ci}" data-k="${k}"${sec}><div class="s-frame">${media}<span class="s-no">${String(k+1).padStart(2,'0')}</span><span class="s-lbl">slide ${String(k+1).padStart(2,'0')} / ${total}</span>${multi ? `<span class="s-tag">${ch.label}</span>` : ''}${hs}</div>${(sl.t || sl.p) && !sl.cont ? `<figcaption class="s-cap">${sl.t ? `<b>${sl.t}</b>` : ''}${sl.p ? `<span>${sl.p}</span>` : ''}</figcaption>` : ''}</figure>`; }).join('');
+      const sec = sl.t && !sl.cont ? ` data-sec="${SEC.list.push({t: sl.t, p: sl.p || '', u: sl.u || ''}) - 1}"` : '';
+      if (sl.b) return `<figure class="slide is-block b-${sl.b}" data-ch="${ci}" data-k="${k}"${sec}>${Blocks.html(sl)}${(sl.t || sl.p) && !sl.cont ? `<figcaption class="s-cap">${sl.t ? `<b>${sl.t}</b>` : ''}${sl.p ? `<span>${sl.p}</span>` : ''}${sl.u ? `<a class="s-live" href="${sl.u}" target="_blank" rel="noopener">View live site ↗</a>` : ''}</figcaption>` : ''}</figure>`;
+      return `<figure class="slide${sl.img ? ' has-media' : ''}" data-ch="${ci}" data-k="${k}"${sec}><div class="s-frame">${media}<span class="s-no">${String(k+1).padStart(2,'0')}</span><span class="s-lbl">slide ${String(k+1).padStart(2,'0')} / ${total}</span>${multi ? `<span class="s-tag">${ch.label}</span>` : ''}${hs}</div>${(sl.t || sl.p) && !sl.cont ? `<figcaption class="s-cap">${sl.t ? `<b>${sl.t}</b>` : ''}${sl.p ? `<span>${sl.p}</span>` : ''}${sl.u ? `<a class="s-live" href="${sl.u}" target="_blank" rel="noopener">View live site ↗</a>` : ''}</figcaption>` : ''}</figure>`; }).join('');
   }).join('');
   const navHTML = multi ? `<nav class="p-chap reveal" style="--d:4">${C.chapters.map((ch, ci) => `<div class="c-grp" data-ch="${ci}"><span class="c-lbl"><b>${String(ci+1).padStart(2,'0')}</b>${ch.label}</span><ol>${
       ch.slides.filter(s => !s.cont).map(s => `<li data-t="${s.t}">${s.t}</li>`).join('')}</ol></div>`).join('')}</nav>` : '';
@@ -1067,7 +1067,7 @@ const SEC = { list: [], cur: -2,
   html(C){
     const out = C.outcome ? [{t: C.outcome.k, p: C.outcome.v, u: C.outcome.u, out: true}] : [];
     this.all = [...this.list, ...out];
-    return this.all.map((s, i) => `<div class="p-sec" data-i="${i}"><div class="in"><div class="hd">${s.t}</div><div class="bd"><p>${s.p}</p>${s.u ? `<a href="${s.u}" target="_blank" rel="noopener">Read about it ↗</a>` : ''}</div></div></div>`).join('');
+    return this.all.map((s, i) => `<div class="p-sec" data-i="${i}"><div class="in"><div class="hd">${s.t}</div><div class="bd"><p>${s.p}</p>${s.u ? `<a class="${s.out ? '' : 's-live'}" href="${s.u}" target="_blank" rel="noopener">${s.out ? 'Read about it ↗' : 'View live site ↗'}</a>` : ''}</div></div></div>`).join('');
   },
   target(i){ return this.all[i].out ? projEl.querySelector('.p-rolo') : projEl.querySelector(`.slide[data-sec="${i}"]`); },
   mount(){
@@ -1106,6 +1106,7 @@ projEl.addEventListener('wheel', e => {
 }, {passive: false});
 addEventListener('resize', () => SEC.place());
 projEl.addEventListener('click', e => {
+  if (e.target.closest('.p-sec a')) return;   // a live-site link opens; it doesn't scroll
   const s = e.target.closest('.p-sec'); if (s) { SEC.go(+s.dataset.i); return; }
   if (e.target.closest('.p-top-name')) projEl.scrollTo({top: 0, behavior: 'smooth'});
 });
