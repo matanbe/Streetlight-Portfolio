@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cryohexagon lockup animation</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E4E4E6}
+  .lockup{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3vw,34px)}
+  .lockup .mark{width:clamp(84px,11vw,128px);height:auto;overflow:visible}
+  .lockup .type{width:clamp(216px,31.2vw,336px);height:auto;overflow:visible}
+</style>
+</head>
+<body>
+
+<div class="lockup" id="lockup">
+  <svg class="mark" viewBox="0 0 34 38" aria-hidden="true"></svg>
+  <svg class="type" viewBox="0 0 132 26" role="img" aria-label="Cryohexagon"></svg>
+</div>
+
+<script>
+/**
+ * Cryohexagon lockup animation
+ * initLockup(rootEl, options) -> { replay(), destroy() }
+ * options: { loop: true, speed: 1, color: '#5A6BED', typeColor: '#2F2F2F' }
+ */
+function initLockup(root, opts = {}) {
+  const o = { loop: true, speed: 1, color: '#5A6BED', rodColor: '#4251CF', baseColor: '#3443B8', typeColor: '#2F2F2F', ...opts };
+  const mark = root.querySelector('.mark'), type = root.querySelector('.type');
+
+  // 19-dot hexagon (x,y in the 34x38 viewBox), center at 17,19
+  const P = [[3,11],[3,19],[3,27],[10,7],[10,15],[10,23],[10,31],[17,3],[17,11],[17,19],[17,27],[17,35],[24,7],[24,15],[24,23],[24,31],[31,11],[31,19],[31,27]];
+  const D = P.map(([x, y]) => ({ dx: x - 17, dy: y - 19 }));
+
+  // logotype letters, ordered left to right (c → n)
+  const LT = ["M6.56 17.728V16.096H10.112V18.24C10.112 20.256 9.088 21.408 6.624 21.408H3.488C1.024 21.408 0 20.256 0 18.24V8.86398C0 6.84798 1.024 5.69598 3.488 5.69598H6.624C9.088 5.69598 10.112 6.84798 10.112 8.86398V10.976H6.56V9.37598C6.56 8.70398 6.368 8.51198 5.664 8.51198H4.512C3.808 8.51198 3.616 8.70398 3.616 9.37598V17.728C3.616 18.4 3.808 18.592 4.512 18.592H5.664C6.368 18.592 6.56 18.4 6.56 17.728Z", "M15.9959 21.408H12.3799V5.69599H15.9639V7.71199C16.2839 6.55999 17.2439 5.63199 18.7799 5.63199H19.3559V8.76799H18.0119C16.6679 8.76799 15.9959 9.53599 15.9959 11.072V21.408Z", "M19.6963 5.69598H23.4403L25.6803 17.792L27.7603 5.69598H31.4083L27.8883 22.368C27.3443 24.544 26.0963 25.76 23.5363 25.76H21.3923V22.976H23.0243C23.8883 22.976 24.4963 22.784 24.7523 21.856L25.0083 20.832H23.2803L19.6963 5.69598Z", "M39.8222 5.69598C42.2542 5.69598 43.2142 6.84798 43.2142 8.86398V18.24C43.2142 20.256 42.2542 21.408 39.8222 21.408H36.2062C33.7422 21.408 32.7822 20.256 32.7822 18.24V8.86398C32.7822 6.84798 33.7422 5.69598 36.2062 5.69598H39.8222ZM39.6622 17.824V9.27998C39.6622 8.60798 39.4382 8.41598 38.7342 8.41598H37.2622C36.5582 8.41598 36.3342 8.60798 36.3342 9.27998V17.824C36.3342 18.496 36.5582 18.688 37.2622 18.688H38.7342C39.4382 18.688 39.6622 18.496 39.6622 17.824Z", "M49.4334 21.408H45.8174V0H49.4334V7.04C49.7534 6.144 50.5214 5.696 51.6734 5.696H52.6334C54.9374 5.696 55.9294 6.848 55.9294 8.864V21.408H52.2814V9.376C52.2814 8.704 52.0894 8.512 51.3854 8.512H50.4254C49.7534 8.512 49.4334 8.8 49.4334 9.568V21.408Z", "M65.2225 17.824V16.64H68.7425V18.24C68.7425 20.256 67.7185 21.408 65.2545 21.408H61.9265C59.4945 21.408 58.4385 20.256 58.4385 18.24V8.86398C58.4385 6.84798 59.4945 5.69598 61.9265 5.69598H65.3185C67.7505 5.69598 68.7745 6.84798 68.7745 8.86398V14.592H61.9585V17.824C61.9585 18.528 62.1505 18.688 62.8545 18.688H64.3265C65.0305 18.688 65.2225 18.496 65.2225 17.824ZM61.9585 9.24798V12.256H65.2865V9.24798C65.2865 8.57598 65.0945 8.38398 64.3905 8.38398H62.8545C62.1505 8.38398 61.9585 8.57598 61.9585 9.24798Z", "M77.6581 13.344L81.5941 21.408H77.8501L75.6741 16.192L73.5941 21.408H69.9141L73.6901 13.376L70.0101 5.69598H73.8501L75.7061 10.592L77.4981 5.69598H81.2101L77.6581 13.344Z", "M92.9557 21.408H89.3077V20.064C88.9877 20.96 88.2197 21.408 87.0997 21.408H86.1077C83.8357 21.408 82.8438 20.256 82.8438 18.24V8.86398C82.8438 6.84798 83.8357 5.69598 86.1077 5.69598H87.0997C88.3157 5.69598 89.1157 6.20798 89.3717 7.23198V5.69598H92.9557V21.408ZM87.3558 8.51198C86.6518 8.51198 86.4597 8.70398 86.4597 9.37598V17.728C86.4597 18.4 86.6518 18.592 87.3558 18.592H88.3158C89.0198 18.592 89.3077 18.304 89.3077 17.536V9.56798C89.3077 8.79998 89.0198 8.51198 88.3158 8.51198H87.3558Z", "M101.901 22.144V19.648C101.581 20.544 100.813 20.992 99.6935 20.992H98.7015C96.4295 20.992 95.4375 19.84 95.4375 17.824V8.86398C95.4375 6.84798 96.4295 5.69598 98.7015 5.69598H99.6935C100.909 5.69598 101.709 6.20798 101.965 7.23198V5.69598H105.549V22.592C105.549 24.608 104.493 25.76 102.062 25.76H96.0135V23.008H101.006C101.71 23.008 101.901 22.816 101.901 22.144ZM99.9495 8.51198C99.2455 8.51198 99.0535 8.70398 99.0535 9.37598V17.312C99.0535 17.984 99.2455 18.176 99.9495 18.176H100.91C101.614 18.176 101.901 17.888 101.901 17.088V9.56798C101.901 8.79998 101.614 8.51198 100.91 8.51198H99.9495Z", "M115.135 5.69598C117.567 5.69598 118.527 6.84798 118.527 8.86398V18.24C118.527 20.256 117.567 21.408 115.135 21.408H111.519C109.055 21.408 108.095 20.256 108.095 18.24V8.86398C108.095 6.84798 109.055 5.69598 111.519 5.69598H115.135ZM114.975 17.824V9.27998C114.975 8.60798 114.751 8.41598 114.047 8.41598H112.575C111.871 8.41598 111.647 8.60798 111.647 9.27998V17.824C111.647 18.496 111.871 18.688 112.575 18.688H114.047C114.751 18.688 114.975 18.496 114.975 17.824Z", "M124.746 21.408H121.13V5.69598H124.714V7.13599C125.002 6.17599 125.802 5.69598 126.986 5.69598H127.946C130.25 5.69598 131.242 6.84798 131.242 8.86398V21.408H127.594V9.37598C127.594 8.70398 127.402 8.51198 126.698 8.51198H125.738C125.066 8.51198 124.746 8.79998 124.746 9.56798V21.408Z"];
+
+  const cl = x => Math.max(0, Math.min(1, x));
+  const inOut = x => x < .5 ? 4*x*x*x : 1 - (-2*x + 2) ** 3 / 2;
+  const outCubic = x => 1 - (1 - x) ** 3;
+
+  // ---- timeline (seconds) ----
+  const T = {
+    rotate: [2.0, 0.95],            // isometric -> frontal
+    rods: {                         // dot index: [height, up start, up dur, down start, down dur]
+      9:  [12, .20, .65, 2.15, .55],  // center
+      17: [ 8, .60, .60, 2.05, .50],
+      3:  [ 6, .80, .60, 1.95, .50],
+    },
+    markEnd: 3.1,                   // mark holds frontal after this
+    type: [2.6, 0.07, 0.75],        // start, stagger per letter, duration
+    fadeIn: .3, fadeOut: [5.95, .4],
+    loop: 6.4,
+  };
+
+  function drawMark(u) {
+    const k = 1 - inOut(cl((u - T.rotate[0]) / T.rotate[1]));     // 1 = isometric, 0 = frontal
+    const th = -k * Math.PI / 6, sq = 1 - .42 * k, co = Math.cos(th), si = Math.sin(th), ry = 3 * sq;
+    const items = D.map((p, i) => {
+      const sx = 17 + p.dx * co - p.dy * si, sy = 19 + (p.dx * si + p.dy * co) * sq;
+      const r = T.rods[i]; let h = 0;
+      if (r) h = r[0] * outCubic(cl((u - r[1]) / r[2])) * (1 - inOut(cl((u - r[3]) / r[4])));
+      return { sx, sy, h };
+    }).sort((a, b) => a.sy - b.sy);                                 // back to front
+    mark.innerHTML = items.map(({ sx, sy, h }) => {
+      const X = sx.toFixed(2), Y = sy.toFixed(2), R = ry.toFixed(2);
+      if (h < .1) return `<ellipse cx="${X}" cy="${Y}" rx="3" ry="${R}" fill="${o.color}"/>`;
+      const top = (sy - h).toFixed(2);
+      return `<ellipse cx="${X}" cy="${Y}" rx="3" ry="${R}" fill="${o.baseColor}"/>` +
+             `<rect x="${(sx - 3).toFixed(2)}" y="${top}" width="6" height="${h.toFixed(2)}" fill="${o.rodColor}"/>` +
+             `<ellipse cx="${X}" cy="${top}" rx="3" ry="${R}" fill="${o.color}"/>`;
+    }).join('');
+  }
+
+  // build logotype with one blur filter per letter
+  const uid = 'lt' + Math.random().toString(36).slice(2, 7);
+  type.innerHTML = '<defs>' + LT.map((_, j) =>
+    `<filter id="${uid}${j}" filterUnits="userSpaceOnUse" x="-20" y="-20" width="172" height="66"><feGaussianBlur stdDeviation="0"/></filter>`).join('') + '</defs>' +
+    LT.map((d, j) => `<path d="${d}" fill="${o.typeColor}" filter="url(#${uid}${j})"/>`).join('');
+  const letters = [...type.querySelectorAll('path')], blurs = [...type.querySelectorAll('feGaussianBlur')];
+
+  function drawType(u) {
+    letters.forEach((p, j) => {
+      const e = outCubic(cl((u - T.type[0] - j * T.type[1]) / T.type[2]));
+      p.setAttribute('opacity', e.toFixed(3));
+      p.setAttribute('transform', `translate(0 ${((1 - e) * 9).toFixed(2)})`);
+      blurs[j].setAttribute('stdDeviation', ((1 - e) * 2.4).toFixed(2));
+    });
+  }
+
+  let t0 = performance.now(), raf;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function frame(now) {
+    let u = (now - t0) / 1000 * o.speed;
+    if (o.loop) u %= T.loop; else u = Math.min(u, T.fadeOut[0]);
+    const fade = o.loop ? cl(u / T.fadeIn) * (1 - cl((u - T.fadeOut[0]) / T.fadeOut[1])) : cl(u / T.fadeIn);
+    root.style.opacity = fade;
+    drawMark(Math.min(u, T.markEnd));
+    drawType(u);
+    raf = requestAnimationFrame(frame);
+  }
+
+  if (reduced) { drawMark(T.markEnd); drawType(99); }
+  else raf = requestAnimationFrame(frame);
+
+  return {
+    replay() { t0 = performance.now(); },
+    destroy() { cancelAnimationFrame(raf); },
+  };
+}
+
+const lockup = initLockup(document.getElementById('lockup'), { loop: true, speed: 1 });
+</script>
+</body>
+</html>
