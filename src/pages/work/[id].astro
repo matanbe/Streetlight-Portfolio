@@ -1,15 +1,31 @@
 ---
-// /work/<project>: the shareable address of a case study. It carries the project's own title + description (+ the studio share image),
-// then hands over to the home page, where the card flies open (/#project/<id>), and the address bar is set back to /work/<id>.
+// /work/<project>: the shareable address of a case study. It carries the project's own title, description and its full text
+// (so search engines and AI crawlers that don't run scripts can read the case study), then hands over to the home page,
+// where the card flies open (/#project/<id>), and the address bar is set back to /work/<id>.
 import { getProjects, getSettings } from '../../lib/cms';
 export async function getStaticPaths(){
   return (await getProjects()).filter(p => p.hasCase).map(p => ({ params: { id: p.id }, props: { p } }));
 }
 const { p } = Astro.props;
+const { email, socials } = await getSettings();
 const to = `/#project/${p.id}`;
 const title = `${p.seo?.title || p.name} — Streetlight`;
-const description = p.seo?.description || p.lines.join(' ') || `${p.name} — ${p.industry}, ${p.year}. Case study by Streetlight.`;
-const url = new URL(`/work/${p.id}`, Astro.site), og = new URL('/og.png', Astro.site);
+const clip = (s: string, n = 158) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + '…';
+const description = p.seo?.description || (p.about ? clip(p.about.replace(/<[^>]+>/g, '')) : '') || p.lines.join(' ') || `${p.name}, ${p.industry}, ${p.year}. Case study by Streetlight.`;
+const url = new URL(`/work/${p.id}`, Astro.site), og = new URL('/og.png', Astro.site), home = new URL('/', Astro.site);
+// the chapters' own words: each chapter's label, then the titles and captions of its slides
+const chapters = p.chapters.map(ch => ({ label: ch.label, texts: ch.slides.filter(s => !s.cont && (s.t || s.p)).map(s => ({ t: s.t, p: s.p || '' })) })).filter(ch => ch.label || ch.texts.length);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.name, url: url.href, description,
+  ...(p.about ? { abstract: p.about.replace(/<[^>]+>/g, '') } : {}),
+  ...(p.year ? { dateCreated: String(p.year).split(/[–-]/)[0].trim() } : {}),
+  ...(p.industry ? { genre: p.industry } : {}),
+  ...(p.services.length ? { keywords: p.services.join(', ') } : {}),
+  ...(p.live ? { sameAs: p.live } : {}),
+  image: og.href,
+  creator: { '@type': 'Organization', name: 'Streetlight', url: home.href, founder: { '@type': 'Person', name: 'Matan Ben David' } },
+  isPartOf: { '@type': 'WebSite', name: 'Streetlight', url: home.href },
+};
 ---
 <!doctype html>
 <html lang="en"><head>
@@ -21,7 +37,26 @@ const url = new URL(`/work/${p.id}`, Astro.site), og = new URL('/og.png', Astro.
   <meta property="og:url" content={url}><meta property="og:image" content={og}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content={og}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta http-equiv="refresh" content={`0; url=${to}`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <script is:inline define:vars={{ to }}>location.replace(to);</script>
-  <style>body{background:#f3f2ee;color:#1b1b1b;font:14px ui-monospace,monospace;padding:24px}</style>
-</head><body><a href={to}>{p.name}</a></body></html>
+  <style>body{background:#f3f2ee;color:#1b1b1b;font:14px/1.6 ui-monospace,monospace;padding:24px;max-width:60ch}h1,h2{font-weight:400}dt{color:#9a978f}dd{margin:0 0 8px}a{color:inherit}</style>
+</head><body>
+  <main>
+    <article>
+      <h1>{p.name}</h1>
+      {p.about && <p set:html={p.about} />}
+      <dl>
+        {p.year && <><dt>Year</dt><dd>{p.year}</dd></>}
+        {p.industry && <><dt>Industry</dt><dd>{p.industry}</dd></>}
+        {p.services.length > 0 && <><dt>Services</dt><dd>{p.services.join(', ')}</dd></>}
+        {p.credits && p.credits.length > 0 && <><dt>Credits</dt><dd set:html={p.credits.join('<br>')} /></>}
+      </dl>
+      {p.live && <p><a href={p.live} rel="noopener">View live site</a></p>}
+      {chapters.map(ch => <section>
+        {ch.label && <h2>{ch.label}</h2>}
+        {ch.texts.map(x => <>{x.t && <h3>{x.t}</h3>}{x.p && <p style="white-space:pre-line">{x.p}</p>}</>)}
+      </section>)}
+    </article>
+    <p><a href={to}>Open the case study</a> · <a href="/work">All projects</a> · <a href={`mailto:${email}`}>{email}</a></p>
+  </main>
+</body></html>
