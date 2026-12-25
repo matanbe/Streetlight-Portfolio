@@ -27,12 +27,12 @@ b,strong,h1,h2,h3,h4,h5,h6,th{font-weight:400}
 html{font-synthesis:none}
 a{color:inherit}
 ::selection{background:var(--acc);color:#fff}
-/* the scrollbar: a plain red block on the edge, no track, no rounding */
-@supports not selector(::-webkit-scrollbar){ html,*{scrollbar-width:thin;scrollbar-color:var(--acc) transparent} }   /* Firefox; Chrome and Safari use the block below (the standard properties would override it there) */
+/* the scrollbar: a plain black block on the edge (red on hover), no track, no rounding */
+@supports not selector(::-webkit-scrollbar){ html,*{scrollbar-width:thin;scrollbar-color:var(--ink) transparent} }   /* Firefox; Chrome and Safari use the block below (the standard properties would override it there) */
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:var(--acc);border-radius:0;border:0}
-::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--ink);border-radius:0;border:0}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
 ::-webkit-scrollbar-corner{background:transparent}
 /* a project page scrolls in its own layer: hide the page's scrollbar under it, so only one shows */
 html:has(body.in-project){scrollbar-width:none}
