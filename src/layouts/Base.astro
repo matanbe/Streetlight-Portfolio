@@ -35,6 +35,17 @@ const full = title ? `${title} — Streetlight` : 'Streetlight — Digital asset
   <title>{full}</title>
   <meta name="description" content={description}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script is:inline>
+    // the lamp in the tab is lit while you're on this tab, and goes dark when you leave; coming back, it flickers on
+    (function(){ var link = document.querySelector('link[rel="icon"]'), ON = '/favicon.svg', OFF = '/favicon-off.svg', t = [];
+      var set = function(h){ if (link.getAttribute('href') !== h) link.setAttribute('href', h); };
+      new Image().src = OFF;   // ready before the first switch
+      document.addEventListener('visibilitychange', function(){ t.forEach(clearTimeout); t = [];
+        if (document.hidden){ set(OFF); return; }
+        [[0, ON], [90, OFF], [180, ON], [300, OFF], [420, ON]].forEach(function(s){ t.push(setTimeout(function(){ set(s[1]); }, s[0])); });
+      });
+    })();
+  </script>
   <link rel="preload" href="/fonts/SimplerProMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:title" content={full}>
   <meta property="og:description" content={description}>
