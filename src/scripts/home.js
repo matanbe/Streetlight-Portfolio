@@ -654,7 +654,7 @@ const LampKit = (function(){
 // home uses the tuned lamps (values from the lamps page) — per-lamp base rotation + shared light settings
 const HomeLamps = (function(){
   const ROT = {double:90, ornate:90}, G = {rays:6, pool:1.2}, cache = {};
-  return { STYLES: LampKit2.STYLES.filter(st => st !== 'ornate'),   // ornate is shelved for now
+  return { STYLES: LampKit2.STYLES.filter(st => st !== 'ornate' && st !== 'globe'),   // ornate and globe are shelved
     at(style, deg){ deg = ((Math.round(deg) % 360) + 360) % 360; const k = style+'@'+deg;
       return cache[k] || (cache[k] = LampKit2.make(style, deg + (ROT[style] || 0), G)); } };
 })();
@@ -663,7 +663,7 @@ const HomeLamps = (function(){
   const svg = document.getElementById('lamp');
   // fixed frame = union of every rotation, so the pole stays put while the head sweeps around
   let SPIN = 0; const SPIN_STEP = 0;   // extra turn added on every lamp change
-  let morphing = false, FLOOR = 1, STYLE = (() => { try { return sessionStorage.getItem('sl-lamp') || 'cobra'; } catch(e){ return 'cobra'; } })(), ratio = 1, glow, pool, lastDeg = null, SINK = 0, FLICK = 1, swapping = false;
+  let morphing = false, FLOOR = 1, STYLE = (() => { try { const s = sessionStorage.getItem('sl-lamp'); return ['cobra','classic','mushroom','double','post'].includes(s) ? s : 'cobra'; } catch(e){ return 'cobra'; } })(), ratio = 1, glow, pool, lastDeg = null, SINK = 0, FLICK = 1, swapping = false;
   const boxCache = {};
   const LAMP_SIZE = { mushroom: .9, post: .9, globe: .9 };   // relative to the cobra (1)
   window.homeLampGeo = { box: st => boxOf(st), deg: () => lastDeg || 0 };
@@ -843,6 +843,7 @@ const HomeLamps = (function(){
     SPIN += SPIN_STEP; STYLE = st; frameFor(); morphing = false; lastDeg = null; size();
   }
   window.setHomeLamp = async st => {
+    if (st === 'globe' || st === 'ornate') st = 'cobra';   // shelved styles
     try { sessionStorage.setItem('sl-lamp', st); } catch(e){}   // the playground's lamps follow the one picked here
     if (swapping) return; swapping = true; document.body.classList.add('lamp-swap');
     const mode = (document.querySelector('input[name=lampFx]:checked') || {}).value || 'flow';

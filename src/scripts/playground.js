@@ -28,7 +28,7 @@ function art(item){
 // ---------------- street lamp kit — hairline iso lamps in several styles ----------------
 
 const isDusk = () => document.documentElement.dataset.theme === 'dusk';
-const homeStyle = () => { try { const st = sessionStorage.getItem('sl-lamp') || 'cobra'; return ['classic','mushroom','cobra','double','post','globe'].includes(st) ? st : null; } catch(e){ return null; } };
+const homeStyle = () => { try { const st = sessionStorage.getItem('sl-lamp') || 'cobra'; return ['classic','mushroom','cobra','double','post'].includes(st) ? st : null; } catch(e){ return null; } };
 // LampKit.get(style, dir) → {svg, minX, minY, w, h}; dir 0..3 = arm along one of the 4 street directions.
 const LampKit = (function(){
   const C = Math.cos(Math.PI/6), S = .5;
@@ -360,7 +360,7 @@ function makeLampSpots(){
   const cols = layout.cols, rows = layout.rows, ou = (cols-1)/2, ov = (rows-1)/2, out = [];
   const dirOf = n => P.lampRot ? Math.floor(hash(n) * 4) : 0;
   const hs = homeStyle();   // embedded: every lamp is the one picked on the home page
-  const pool = hs ? [hs] : (P.lampStyle === 'mix' ? LampKit.STYLES : P.lampStyle === 'mix-modern' ? LampKit.MODERN : P.lampStyle === 'mix-ornate' ? LampKit.ORNATE : [P.lampStyle]).filter(st => st !== 'ornate' || P.lampStyle === 'ornate');   // ornate is shelved
+  const pool = hs ? [hs] : (P.lampStyle === 'mix' ? LampKit.STYLES : P.lampStyle === 'mix-modern' ? LampKit.MODERN : P.lampStyle === 'mix-ornate' ? LampKit.ORNATE : [P.lampStyle]).filter(st => (st !== 'ornate' && st !== 'globe') || P.lampStyle === st);   // ornate is shelved
   const styleOf = n => pool[Math.floor(hash(n*1.91 + P.seed*5.3) * pool.length)];
   if (P.lampMode === 'grid'){
     for (let r = -1; r < rows; r++) for (let c = -1; c < cols; c++){
