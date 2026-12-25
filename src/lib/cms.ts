@@ -32,7 +32,8 @@ export async function getSettings(){
 }
 
 const byYear = (a: Project, b: Project) => { const end = (y: string) => +(String(y).split(/[–-]/).pop() || 0), start = (y: string) => +(String(y).split(/[–-]/)[0] || 0);
-  return end(b.year) - end(a.year) || start(b.year) - start(a.year); };
+  const ya = (a as any).sortYear || a.year, yb = (b as any).sortYear || b.year;   // sort_year (optional) places a project in the list without changing the year it shows
+  return end(yb) - end(ya) || start(yb) - start(ya); };
 
 export async function getProjects(): Promise<Project[]>{
   if (!hasStoryblok){
@@ -41,7 +42,7 @@ export async function getProjects(): Promise<Project[]>{
   }
   const list = await stories('projects');
   return list.map((s: any, i: number) => { const c = s.content;
-    return { id: s.slug, name: c.name, industry: c.industry || '', year: c.year || '', disciplines: c.disciplines || [],
+    return { id: s.slug, name: c.name, industry: c.industry || '', year: c.year || '', sortYear: c.sort_year || '', disciplines: c.disciplines || [],
       lines: (c.lines || '').split('\n').map((x: string) => x.trim()).filter(Boolean), services: (c.services || '').split(',').map((x: string) => x.trim()).filter(Boolean), credits: (c.credits || '').split('\n').map((x: string) => x.trim()).filter(Boolean), awards: (c.awards || '').split('\n').map((x: string) => x.trim()).filter(Boolean),
       live: c.live && c.live.trim().toLowerCase() !== 'soon' ? c.live : null, soon: (c.live || '').trim().toLowerCase() === 'soon', hasCase: !!c.has_case, heroOrder: num(c.hero_order), moreOrder: num(c.more_order), about: c.about || null,
       outcome: c.outcome_title ? { k: c.outcome_title, v: c.outcome_text || '', u: c.outcome_link || '' } : null,
