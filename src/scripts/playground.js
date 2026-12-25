@@ -311,7 +311,7 @@ const wake = new IntersectionObserver(es => es.forEach(async e => {
   if (v){ if (e.isIntersecting){ if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }
   if (l){ l._on = e.isIntersecting;
     if (e.isIntersecting && !l._a){ lottieLib = lottieLib || (await import('lottie-web/build/player/lottie_light')).default;
-      if (l._on && !l._a) l._a = lottieLib.loadAnimation({container:l, renderer:'svg', loop:true, autoplay:true, path:l.dataset.lottie, rendererSettings:{preserveAspectRatio:'xMidYMid meet'}}); }
+      if (l._on && !l._a) l._a = lottieLib.loadAnimation({container:l, renderer:'svg', loop:true, autoplay:true, path:l.dataset.lottie, rendererSettings:{preserveAspectRatio:'xMidYMid slice'}}); }
     else if (l._a){ e.isIntersecting ? l._a.play() : l._a.pause(); } }
 }), {rootMargin:'200px'});
 

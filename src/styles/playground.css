@@ -22,10 +22,10 @@ body:not(.dev) #ctl{display:none}
 .s-r{top:0;left:100%;height:100%;width:var(--th);transform-origin:left;transform:rotateY(90deg)}
 .s-l{top:0;right:100%;height:100%;width:var(--th);transform-origin:right;transform:rotateY(-90deg)}
 .t.thin .side{display:none}
-.t.hot .face{border-color:var(--acc)}
+.t.hot .face{border-color:var(--ink)}   /* no red frame on hover */
 .face svg{position:absolute;inset:0;width:100%;height:100%}
 .face img,.face video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.face .f-lot{position:absolute;inset:6%}
+.face .f-lot{position:absolute;inset:0}   /* lotties fill the square too, cropped if they must */
 .face.has-media .no,.face.has-media .cap{display:none}   /* a real frame speaks for itself; its number and tags show in the detail line on hover */
 .face .no{position:absolute;left:6px;top:4px;font-size:9px;color:var(--mute)}
 .face .cap{position:absolute;left:6px;right:6px;bottom:5px;font-size:9px;line-height:1.3;
