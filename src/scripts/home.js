@@ -277,7 +277,7 @@ page.innerHTML =
   `<section class="intro"><div class="tag"><small>scroll ↓</small>Intro</div></section>` +
   SECTIONS.map((s,i)=>`<section data-i="${i}"><div class="tag"><small>section ${String(i+1).padStart(2,'0')}</small>${s}</div></section>`).join('') +
   `<section class="outro"></section>` +
-  `<section id="more"><div class="m-in"><div class="m-top"><div><div class="idx">More work</div><h2>Past projects.</h2></div><a class="fx solid m-all" href="/work"><span class="l-txt">All projects</span><span class="l-arr"><i>→</i><i>→</i></span></a></div><div class="m-table" role="table"><div class="m-row m-head" role="row"><span>Project</span><span>Industry</span><span>Year</span><span></span></div>${window.__SL.moreRows}</div></div><div id="mpv" aria-hidden="true"><div class="strip">${window.__SL.morePv || ''}</div></div></div></section>` +
+  `<section id="more"><div class="m-in"><div class="m-top"><div><div class="idx">More work</div><h2>Past projects.</h2></div><a class="fx m-all" href="/work"><span class="l-txt">View all</span><span class="l-arr"><i>→</i><i>→</i></span></a></div><div class="m-table" role="table"><div class="m-row m-head" role="row"><span>Project</span><span>Industry</span><span>Year</span><span></span></div>${window.__SL.moreRows}</div></div><div id="mpv" aria-hidden="true"><div class="strip">${window.__SL.morePv || ''}</div></div></div></section>` +
   `<section id="about">
      <div class="ab-in">
        <div class="rv idx fil">About</div>
