@@ -1018,7 +1018,7 @@ function introHTML(i){
 function homeInfoHTML(i){
   const pr = PROJECTS[i];
   return `<div class="idx">${String(i+1).padStart(2,'0')} / ${String(PROJECTS.length).padStart(2,'0')}</div>
-    <h2>${pr.name}</h2>${pr.lines.map(l=>`<p>${l}</p>`).join('')}<div class="meta">${pr.meta}</div><button class="view fx ghost" data-i="${i}"><span class="l-txt">View project</span><span class="l-arr"><i>→</i><i>→</i></span></button>`;
+    <h2>${pr.name}</h2>${pr.lines.map(l=>`<p>${l}</p>`).join('')}<button class="view fx ghost" data-i="${i}"><span class="l-txt">View project</span><span class="l-arr"><i>→</i><i>→</i></span></button>`;
 }
 function buildProject(i){
   const pr = PROJECTS[i], next = (i + 1) % PROJECTS.length, C = caseOf(i), multi = C.chapters.length > 1;
