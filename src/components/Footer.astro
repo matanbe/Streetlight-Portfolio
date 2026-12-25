@@ -11,7 +11,7 @@ const SOC = [...socials].sort((a, b) => ORDER.indexOf(a.label.toUpperCase()) - O
   <div class="ft-l"><span>© <span class="ft-y"></span> Streetlight Studio</span></div>
   <a class="ft-logo" href="/" aria-label="Streetlight — home"><span class="lt-logo" data-logo aria-hidden="true"></span></a>
   <div class="ft-r">
-    <a href={`mailto:${email}?subject=Hey%20Streetlight`} title={email}>Email</a>
+    <a href="mailto:contact@studiostreetlight.com?subject=Hey%20Streetlight">contact@studiostreetlight.com</a>
     <nav class="soc" aria-label="Social">{SOC.map(s => <a href={s.url} target="_blank" rel="noopener" title={s.title}><span>{s.short}</span></a>)}</nav>
   </div>
 </footer>

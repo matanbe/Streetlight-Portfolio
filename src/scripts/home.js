@@ -290,7 +290,7 @@ page.innerHTML =
      <div class="ft-l"><span>© <span class="ft-y"></span> Streetlight Studio</span></div>
      <a class="ft-logo" href="/" aria-label="Streetlight — back to top"><span class="lt-logo" data-logo aria-hidden="true"></span></a>
      <div class="ft-r">
-       <a href="mailto:matan@studiostreetlight.com?subject=Hey%20Streetlight" title="matan@studiostreetlight.com">Email</a>
+       <a href="mailto:contact@studiostreetlight.com?subject=Hey%20Streetlight">contact@studiostreetlight.com</a>
        <nav class="soc" aria-label="Social"><a href="https://www.linkedin.com/in/mbd1/" target="_blank" rel="noopener" title="LinkedIn"><span>Li</span></a><a href="https://x.com/matanbendavid_" target="_blank" rel="noopener" title="X"><span>X</span></a><a href="https://www.instagram.com/studio.streetlight/" target="_blank" rel="noopener" title="Instagram"><span>In</span></a></nav>
      </div>
    </footer>`;
