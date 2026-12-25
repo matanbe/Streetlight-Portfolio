@@ -592,8 +592,10 @@ body.in-project #top nav a:not(#contact){}
 .fx .l-arr.left i:last-child{transform:translateX(120%)}
 .fx:hover .l-arr.left i:first-child{transform:translateX(-120%)}
 .fx:hover .l-arr.left i:last-child{transform:none}
-#info .view.fx{padding:4px 8px;margin-left:-8px;border-bottom:0;text-decoration:underline;text-underline-offset:4px}
-#info .view.fx:hover{text-decoration-color:transparent}
+#info .view.fx{padding:5px 12px;margin-left:0;border:1px solid var(--ink);border-radius:0;text-decoration:none;transition:color .45s var(--ease),border-color .45s var(--ease)}   /* a square box, like the menu: fills red on hover */
+#info .view.fx::before{background:var(--acc)}
+#info .view.fx:hover{color:#fff !important;border-color:var(--acc)}
+html[data-theme="dusk"] #info .view.fx:hover{color:var(--bg) !important}
 #reelPlayer .rp-close.fx::before{background:var(--bg)}
 #reelPlayer .rp-close.fx:hover{color:var(--ink) !important;background:transparent !important;border-color:var(--bg) !important}
 #top #reel{margin-top:-5px}
