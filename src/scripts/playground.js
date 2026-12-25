@@ -2,17 +2,16 @@
 import { initDuskLight } from './dusk-light.js';
 initDuskLight();
 
-// ---------------- data (placeholder frames — swap for real ones) ----------------
+// ---------------- data: the archive (frames from the old studiostreetlight.com/archive, in its order) ----------------
+import ARCHIVE from '../content/archive.json';
 const TAGS = ['Interaction','Illustration','Branding','UI','Motion','Data Viz'];
-const ALL = Array.from({length:36}, (_,i)=>{
-  const r = n => (Math.sin((i+1)*99.13 + n*17.7)*43758.5453) % 1;
-  const a = Math.floor(Math.abs(r(1))*TAGS.length);
-  const b = Math.floor(Math.abs(r(2))*TAGS.length);
-  const tags = a === b ? [TAGS[a]] : [TAGS[a], TAGS[b]];
-  return { id:i, title:`Frame ${String(i+1).padStart(3,'0')}`, year: 2016 + (i % 10), tags };
-});
+const ALL = ARCHIVE.map((x, i) => ({ id:i, title:`Frame ${String(i+1).padStart(3,'0')}`, tags:x.tags, src:x.src, kind:x.kind, poster:x.poster }));
 
 function art(item){
+  // a real frame: an image, a looping video, or a lottie (loaded once its tile is on screen)
+  if (item.src) return item.kind === 'lottie' ? `<div class="f-lot" data-lottie="${item.src}"></div>`
+    : item.kind === 'video' ? `<video muted loop playsinline preload="none" poster="${item.poster || ''}" data-src="${item.src}"></video>`
+    : `<img src="${item.src}" alt="" loading="lazy" decoding="async">`;
   const s = item.id * 7.31, t = item.tags[0];
   const L = (d, c='#1b1b1b', w=.9) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
   let g = '';
@@ -305,6 +304,17 @@ function camBounds(){
 function clampCam(){ const b = camBounds(); tcamX = clamp(tcamX, -b.x, b.x); tcamY = clamp(tcamY, -b.y, b.y); }
 function screenXY(u, v){ return [W/2 + (u - v)*A - camX, H/2 + (u + v)*B - camY]; }
 
+// ---------------- media: start a frame's lottie / video when it comes on screen, pause it when it leaves ----------------
+let lottieLib = null;
+const wake = new IntersectionObserver(es => es.forEach(async e => {
+  const f = e.target, v = f.querySelector('video'), l = f.querySelector('.f-lot');
+  if (v){ if (e.isIntersecting){ if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }
+  if (l){ l._on = e.isIntersecting;
+    if (e.isIntersecting && !l._a){ lottieLib = lottieLib || (await import('lottie-web/build/player/lottie_light')).default;
+      if (l._on && !l._a) l._a = lottieLib.loadAnimation({container:l, renderer:'svg', loop:true, autoplay:true, path:l.dataset.lottie, rendererSettings:{preserveAspectRatio:'xMidYMid meet'}}); }
+    else if (l._a){ e.isIntersecting ? l._a.play() : l._a.pause(); } }
+}), {rootMargin:'200px'});
+
 // ---------------- tiles ----------------
 const tiles = new Map();   // id -> tile
 let phase = null;
@@ -320,12 +330,14 @@ function makeTile(item){
   face.addEventListener('pointerleave', e=>{ if (e.pointerType === 'mouse'){ tile.hover = false; showDetail(null); } });
   face.addEventListener('click', e=>{ if (dragMoved || phase || matchMedia('(hover:hover)').matches) return;
     const on = !tile.hover; for (const t of tiles.values()) t.hover = false; tile.hover = on; showDetail(on ? item : null); });
+  if (item.src) face.classList.add('has-media');
   world.appendChild(el);
   setHeight(tile);
+  wake.observe(face);
   return tile;
 }
 const detail = document.getElementById('detail');
-function showDetail(it){ detail.innerHTML = it ? `<b>${it.title}</b><span>${it.year} · ${it.tags.join(' · ')}</span>` : ''; }
+function showDetail(it){ detail.innerHTML = it ? `<b>${it.title}</b><span>${[it.year, ...it.tags].filter(Boolean).join(' · ')}</span>` : ''; }
 
 function slabTransform(e, scale){
   const rx = lerp(ISO_X, -90, e), ry = ISO_Y * (1 - e);

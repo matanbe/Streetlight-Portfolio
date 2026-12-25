@@ -24,6 +24,9 @@ body:not(.dev) #ctl{display:none}
 .t.thin .side{display:none}
 .t.hot .face{border-color:var(--acc)}
 .face svg{position:absolute;inset:0;width:100%;height:100%}
+.face img,.face video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.face .f-lot{position:absolute;inset:6%}
+.face.has-media .no,.face.has-media .cap{display:none}   /* a real frame speaks for itself; its number and tags show in the detail line on hover */
 .face .no{position:absolute;left:6px;top:4px;font-size:9px;color:var(--mute)}
 .face .cap{position:absolute;left:6px;right:6px;bottom:5px;font-size:9px;line-height:1.3;
              display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
