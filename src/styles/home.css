@@ -79,7 +79,8 @@ body.in-tail #stage{opacity:0}
   .s-cap b{font-weight:400;font-size:15px}
   .s-cap span{color:var(--ink2)}
 }
-#about{height:auto;min-height:100vh;position:relative;z-index:4000;background:transparent;border-top:1px solid var(--ink);padding:120px 48px 200px}
+#about{height:auto;min-height:calc(100vh - 96px);position:relative;z-index:4000;background:transparent;border-top:1px solid var(--ink);padding:160px 48px 40px;display:flex;align-items:center}   /* exactly the screen above the footer: at the end of the scroll the text sits whole, level with the middle of the lamp */
+#about > .ab-in{width:100%}
 #about .ab-in{max-width:min(640px,54vw);margin-left:auto}
 #about .idx{color:var(--acc);margin-bottom:24px}
 #about h2{font-size:40px;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin-bottom:40px}
