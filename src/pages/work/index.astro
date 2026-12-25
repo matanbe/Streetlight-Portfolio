@@ -13,8 +13,6 @@ const framesOf = (p: any) => { const out: string[] = [], chs = (p.chapters || []
     if (sl.img?.url) out.push(sl.img.url);
     (sl.f || []).forEach((fr: any) => (fr.items || []).forEach((it: any) => out.push(it.src))); }));
   return [...new Set(out.filter(isMedia).map(u => u.split('#')[0]))].map(thumb); };
-// TEMPORARY: projects whose content is final (green dot), until each is marked in the browser
-const DONE = ['aisap', 'cryohexagon', 'science-museum'];
 const count = (t: string | null) => t ? projects.filter(p => p.disciplines.includes(t)).length : projects.length;
 ---
 <Base title="All projects" enter description="Selected brand, web and product work by Streetlight.">
@@ -30,7 +28,7 @@ const count = (t: string | null) => t ? projects.filter(p => p.disciplines.inclu
         const ext = !p.hasCase && p.live;
         return (
           <a class="m-row" role="row" href={href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} data-tags={p.disciplines.join(',')} data-frames={JSON.stringify(framesOf(p))} data-soon={(!p.hasCase && !p.live && p.soon) ? '' : undefined}>
-            <span><span class="st" title="Status (temporary)" data-id={p.id} data-def={DONE.includes(p.id) ? 'done' : p.chapters?.length ? 'review' : 'empty'}><select aria-label="Status"><option value="empty">Empty</option><option value="review">Review</option><option value="done">Done</option></select></span>{p.name}{(!p.hasCase && !p.live && p.soon) && <span class="soon">Coming soon</span>}</span><span class="c2">{p.industry}</span><span class="c3">{p.year}</span>
+            <span>{p.name}{(!p.hasCase && !p.live && p.soon) && <span class="soon">Coming soon</span>}</span><span class="c2">{p.industry}</span><span class="c3">{p.year}</span>
             {ext ? <span class="go ext" aria-label="opens the live site">↗</span> : <span class="go"><span class="l-arr"><i>→</i><i>→</i></span></span>}
             {(p.hasCase && p.live) && <span class="m-acts">
               <span class="m-btn" data-live={p.live}>View live ↗</span><span class="m-btn solid">View case</span>
@@ -50,10 +48,6 @@ const count = (t: string | null) => t ? projects.filter(p => p.disciplines.inclu
   .go.ext{justify-content:flex-end;color:var(--mute)}
   /* coming soon: an outlined tag beside the name */
   .work-table .soon{display:inline-block;vertical-align:middle;margin-left:12px;padding:2px 7px;border:1px solid var(--acc);color:var(--acc);font-size:10px;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
-  /* TEMPORARY: content status per project, a dot before the name (stored in this browser only) */
-  .st{position:relative;display:inline-block;vertical-align:middle;width:8px;height:8px;border-radius:50%;margin:0 12px 2px 0;cursor:pointer}
-  .st select{position:absolute;inset:-6px;opacity:0;cursor:pointer;font-size:16px}
-  .st[data-s="empty"]{background:#ff6b5a} .st[data-s="review"]{background:#f6cf45} .st[data-s="done"]{background:#5bc77a}
   /* hover: the row opens like an accordion and shows three of the project's frames */
   .work-table .m-row:not(.m-head){max-height:none;transition:height .55s cubic-bezier(.76,0,.24,1),opacity .35s ease,border-color .35s}
   .work-table .m-row.out{height:0 !important}
@@ -76,16 +70,6 @@ const count = (t: string | null) => t ? projects.filter(p => p.disciplines.inclu
   const table = document.querySelector('.work-table') as HTMLElement, rows = [...table.querySelectorAll<HTMLElement>('.m-row:not(.m-head)')];
   // "View live" on a row that also has a case: opens the live site instead of the row's case link
   table.addEventListener('click', e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-live]'); if (!b) return; e.preventDefault(); window.open(b.dataset.live, '_blank', 'noopener'); });
-  // TEMPORARY: status tag per project — the ▾ opens a picker (empty / review / done); saved in this browser
-  const KEY = 'sl-status';
-  let ST: Record<string, string> = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
-  // one-time: these are signed off
-  try { if (!localStorage.getItem(KEY + '-v2')){ ['napoleon-journeys', 'kayma-stories', 'the-traffic-report', 'spni'].forEach(id => ST[id] = 'done'); localStorage.setItem(KEY, JSON.stringify(ST)); localStorage.setItem(KEY + '-v2', '1'); } } catch(e){}
-  const paint = (el: HTMLElement) => { const s = ST[el.dataset.id!] || el.dataset.def!; el.dataset.s = s; el.title = 'Status: ' + s; el.querySelector('select')!.value = s; };
-  table.querySelectorAll<HTMLElement>('.st').forEach(paint);
-  table.addEventListener('click', e => { if ((e.target as HTMLElement).closest('.st')){ e.preventDefault(); e.stopPropagation(); } }, true);   // the row link stays put
-  table.addEventListener('change', e => { const sel = e.target as HTMLSelectElement, el = sel.closest<HTMLElement>('.st'); if (!el) return;
-    ST[el.dataset.id!] = sel.value; try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e){} paint(el); });
   // filters: a project shows under every discipline it has; the rest fold away
   const filters = document.getElementById('filters')!, countEl = document.getElementById('count')!;
   function apply(t: string){
