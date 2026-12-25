@@ -34,6 +34,9 @@ a{color:inherit}
 ::-webkit-scrollbar-thumb{background:var(--acc);border-radius:0;border:0}
 ::-webkit-scrollbar-thumb:hover{background:var(--ink)}
 ::-webkit-scrollbar-corner{background:transparent}
+/* a project page scrolls in its own layer: hide the page's scrollbar under it, so only one shows */
+html:has(body.in-project){scrollbar-width:none}
+html:has(body.in-project)::-webkit-scrollbar{width:0;height:0}
 :focus-visible{outline:1px solid var(--acc);outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
