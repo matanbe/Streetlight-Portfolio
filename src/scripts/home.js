@@ -665,12 +665,14 @@ const HomeLamps = (function(){
   let SPIN = 0; const SPIN_STEP = 0;   // extra turn added on every lamp change
   let morphing = false, FLOOR = 1, STYLE = (() => { try { const s = sessionStorage.getItem('sl-lamp'); return ['cobra','classic','mushroom','double','post'].includes(s) ? s : 'cobra'; } catch(e){ return 'cobra'; } })(), ratio = 1, glow, pool, lastDeg = null, SINK = 0, FLICK = 1, swapping = false;
   const boxCache = {};
-  const LAMP_SIZE = { mushroom: .9, post: .9, globe: .9 };   // relative to the cobra (1)
+  const LAMP_SIZE = { mushroom: .9, post: .84, double: .88, globe: .9 };   // relative to the cobra (1)
   window.homeLampGeo = { box: st => boxOf(st), deg: () => lastDeg || 0 };
   function boxOf(st){
     if (boxCache[st]) return boxCache[st];
     let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
     for (let a = 0; a < 360; a += 15){ const d = HomeLamps.at(st, a); bx0 = Math.min(bx0, d.minX); by0 = Math.min(by0, d.minY); bx1 = Math.max(bx1, d.minX + d.w); by1 = Math.max(by1, d.minY + d.h); }
+    // every lamp keeps the cobra's room under its foot, so all of them stand on the same line
+    if (st !== 'cobra'){ const c = boxOf('cobra'); by1 = Math.max(by1, -by0 * (c[3] / -c[1])); }
     // some lamps read too big next to the cobra: their frame grows around the lamp's foot (0,0), so they draw smaller in the same space
     const k = 1 / (LAMP_SIZE[st] || 1);
     return boxCache[st] = [bx0 * k, by0 * k, bx1 * k, by1 * k];
