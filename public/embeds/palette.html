@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palette</title>
+<style>
+/* A brand palette that builds itself once: the rows open one after another, then the names and codes fade in.
+   ?c=Black:1B1B1B,Light gray:ECEEF3 (a gradient is HEX-HEX) · &l=inline puts the code beside the name · &bg=FFFFFF */
+@font-face{font-family:"Host Grotesk";src:url("fonts/HostGrotesk.woff2") format("woff2-variations");font-weight:300 800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;display:flex;flex-direction:column}
+.row{flex:1;position:relative;display:flex;align-items:center;padding:0 6.5vmin}
+.row i{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.row .t{position:relative;display:flex;flex-direction:column;gap:.35em;font-size:3.6vmin;line-height:1.1;opacity:0;transition:opacity .8s ease}
+.inline .row .t{flex-direction:row;gap:.6em;align-items:baseline}
+.row b{font-weight:650}
+.row span{font-weight:400;opacity:.9}
+body.in .row i{transform:none}
+body.in .row .t{opacity:1}
+@media (prefers-reduced-motion:reduce){.row i,.row .t{transition:none!important}}
+</style></head><body>
+<script>
+(function(){
+  const q = new URLSearchParams(window.PAL_Q || location.search), b = document.body;
+  b.style.background = '#' + (q.get('bg') || 'FFFFFF');
+  if (q.get('l') === 'inline') b.classList.add('inline');
+  const lum = h => { const n = parseInt(h, 16), r = n >> 16 & 255, g = n >> 8 & 255, bl = n & 255; return (.299 * r + .587 * g + .114 * bl) / 255; };
+  const rows = (q.get('c') || '').split(',').filter(Boolean).map(s => { const k = s.lastIndexOf(':'); return [s.slice(0, k).trim(), s.slice(k + 1).trim().toUpperCase()]; });
+  rows.forEach(([name, hex], i) => {
+    const hs = hex.split('-'), r = document.createElement('div'); r.className = 'row';
+    const fill = hs.length > 1 ? `linear-gradient(90deg,#${hs[0]},#${hs[1]})` : '#' + hs[0];
+    const dark = lum(hs[0]) < .55;
+    r.innerHTML = `<i style="background:${fill};transition-delay:${i * .09}s"></i><div class="t" style="color:${dark ? '#F7F6F4' : '#232323'};transition-delay:${1.15 + (rows.length - 1) * .09 + i * .08}s"><b>${name}</b><span>#${hs.join(' - #')}</span></div>`;
+    b.appendChild(r);
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ b.classList.add('in'); return; }
+  // plays once: the stripes open, then the names fade in
+  document.fonts.ready.then(() => setTimeout(() => requestAnimationFrame(() => b.classList.add('in')), 250));
+})();
+</script>
+</body></html>
