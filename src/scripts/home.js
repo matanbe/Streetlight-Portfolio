@@ -438,7 +438,7 @@ function render(){
       const pr = PROJECTS[onIdx];
       info.classList.remove('show');
       info.innerHTML = `<div class="idx">${String(onIdx+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}</div>
-        <h2>${pr.name}</h2>${pr.lines.map(l=>`<p>${l}</p>`).join('')}<div class="meta">${pr.meta}</div><button class="view fx ghost" data-i="${onIdx}"><span class="l-txt">${pr.ext ? 'View live' : 'View project'}</span><span class="l-arr"><i>${pr.ext ? '↗' : '→'}</i><i>${pr.ext ? '↗' : '→'}</i></span></button>`;
+        <h2>${pr.name}</h2>${pr.lines.map(l=>`<p>${l}</p>`).join('')}<button class="view fx ghost" data-i="${onIdx}"><span class="l-txt">${pr.ext ? 'View live' : 'View project'}</span><span class="l-arr"><i>${pr.ext ? '↗' : '→'}</i><i>${pr.ext ? '↗' : '→'}</i></span></button>`;
       void info.offsetWidth;
       info.classList.add('show');
     } else info.classList.remove('show');
