@@ -2,12 +2,17 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Palette</title>
 <style>
-/* A brand palette that builds itself once: the rows open one after another, then the names and codes fade in.
-   ?c=Black:1B1B1B,Light gray:ECEEF3 (a gradient is HEX-HEX) · &l=inline puts the code beside the name · &bg=FFFFFF */
+/* A brand palette that builds itself once: the stripes open one after another, then the names and codes fade in.
+   ?c=Black:1B1B1B,Light gray:ECEEF3  (a gradient is HEX-HEX; leave the name out, ":FDF2E0", to show the code alone)
+   &l=inline   the code sits beside the name
+   &s=FF7900,FF8D26,...   a spectrum column on the left; then c is the column beside it, its first stripe filling the rest
+   &bg=FFFFFF */
 @font-face{font-family:"Host Grotesk";src:url("fonts/HostGrotesk.woff2") format("woff2-variations");font-weight:300 800}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:"Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;display:flex;flex-direction:column}
+body{font-family:"Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;display:flex}
+.col{flex:1;display:flex;flex-direction:column;min-width:0}
+.col.spec{flex:0 0 12.6%}
 .row{flex:1;position:relative;display:flex;align-items:center;padding:0 6.5vmin}
 .row i{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1)}
 .row .t{position:relative;display:flex;flex-direction:column;gap:.35em;font-size:3.6vmin;line-height:1.1;opacity:0;transition:opacity .8s ease}
@@ -24,14 +29,21 @@ body.in .row .t{opacity:1}
   b.style.background = '#' + (q.get('bg') || 'FFFFFF');
   if (q.get('l') === 'inline') b.classList.add('inline');
   const lum = h => { const n = parseInt(h, 16), r = n >> 16 & 255, g = n >> 8 & 255, bl = n & 255; return (.299 * r + .587 * g + .114 * bl) / 255; };
-  const rows = (q.get('c') || '').split(',').filter(Boolean).map(s => { const k = s.lastIndexOf(':'); return [s.slice(0, k).trim(), s.slice(k + 1).trim().toUpperCase()]; });
-  rows.forEach(([name, hex], i) => {
-    const hs = hex.split('-'), r = document.createElement('div'); r.className = 'row';
+  const parse = s => (s || '').split(',').filter(Boolean).map(x => { const k = x.lastIndexOf(':'); return k < 0 ? ['', x.trim().toUpperCase(), true] : [x.slice(0, k).trim(), x.slice(k + 1).trim().toUpperCase(), false]; });
+  const spec = parse(q.get('s')), rows = parse(q.get('c')), n = spec.length + rows.length;
+  let k = 0;   // stripe order across both columns
+  const stripe = (col, [name, hex, bare], flex) => {
+    const hs = hex.split('-'), r = document.createElement('div'); r.className = 'row'; if (flex) r.style.flex = flex;
     const fill = hs.length > 1 ? `linear-gradient(90deg,#${hs[0]},#${hs[1]})` : '#' + hs[0];
-    const dark = lum(hs[0]) < .55;
-    r.innerHTML = `<i style="background:${fill};transition-delay:${i * .09}s"></i><div class="t" style="color:${dark ? '#F7F6F4' : '#232323'};transition-delay:${1.15 + (rows.length - 1) * .09 + i * .08}s"><b>${name}</b><span>#${hs.join(' - #')}</span></div>`;
-    b.appendChild(r);
-  });
+    const label = bare ? '' : name ? `<b>${name}</b><span>#${hs.join(' - #')}</span>` : `<b>${hs.join(' - ')}</b>`;
+    r.innerHTML = `<i style="background:${fill};transition-delay:${k * (n > 12 ? .05 : .09)}s"></i>` + (label ? `<div class="t" style="color:${lum(hs[0]) < .55 ? '#F7F6F4' : '#232323'};transition-delay:${1.15 + (n - 1) * (n > 12 ? .05 : .09) + k * .08}s">${label}</div>` : '');
+    col.appendChild(r); k++;
+  };
+  if (spec.length){
+    const a = document.createElement('div'), c = document.createElement('div'); a.className = 'col spec'; c.className = 'col'; b.append(a, c);
+    spec.forEach(s => stripe(a, s));
+    rows.forEach((s, i) => stripe(c, s, i ? `0 0 ${100 / spec.length}%` : '1 1 auto'));
+  } else { const c = document.createElement('div'); c.className = 'col'; b.append(c); rows.forEach(s => stripe(c, s)); }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches){ b.classList.add('in'); return; }
   // plays once: the stripes open, then the names fade in
   document.fonts.ready.then(() => setTimeout(() => requestAnimationFrame(() => b.classList.add('in')), 250));
