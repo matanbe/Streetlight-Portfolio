@@ -13,6 +13,8 @@ const framesOf = (p: any) => { const out: string[] = [], chs = (p.chapters || []
     if (sl.img?.url) out.push(sl.img.url);
     (sl.f || []).forEach((fr: any) => (fr.items || []).forEach((it: any) => out.push(it.src))); }));
   return [...new Set(out.filter(isMedia).map(u => u.split('#')[0]))].map(thumb); };
+// TEMPORARY: projects whose content is final (green dot), until each is marked in the browser
+const DONE = ['aisap', 'cryohexagon', 'science-museum'];
 const count = (t: string | null) => t ? projects.filter(p => p.disciplines.includes(t)).length : projects.length;
 ---
 <Base title="All projects" enter description="Selected brand, web and product work by Streetlight.">
@@ -28,7 +30,7 @@ const count = (t: string | null) => t ? projects.filter(p => p.disciplines.inclu
         const ext = !p.hasCase && p.live;
         return (
           <a class="m-row" role="row" href={href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} data-tags={p.disciplines.join(',')} data-frames={JSON.stringify(framesOf(p))} data-soon={(!p.hasCase && !p.live && p.soon) ? '' : undefined}>
-            <span><span class="st" title="Status (temporary)" data-id={p.id} data-def={p.chapters?.length ? 'review' : 'empty'}><select aria-label="Status"><option value="empty">Empty</option><option value="review">Review</option><option value="done">Done</option></select></span>{p.name}{(!p.hasCase && !p.live && p.soon) && <span class="soon">Coming soon</span>}</span><span class="c2">{p.industry}</span><span class="c3">{p.year}</span>
+            <span><span class="st" title="Status (temporary)" data-id={p.id} data-def={DONE.includes(p.id) ? 'done' : p.chapters?.length ? 'review' : 'empty'}><select aria-label="Status"><option value="empty">Empty</option><option value="review">Review</option><option value="done">Done</option></select></span>{p.name}{(!p.hasCase && !p.live && p.soon) && <span class="soon">Coming soon</span>}</span><span class="c2">{p.industry}</span><span class="c3">{p.year}</span>
             {ext ? <span class="go ext" aria-label="opens the live site">↗</span> : <span class="go"><span class="l-arr"><i>→</i><i>→</i></span></span>}
             {(p.hasCase && p.live) && <span class="m-acts">
               <span class="m-btn" data-live={p.live}>View live ↗</span><span class="m-btn solid">View case</span>
