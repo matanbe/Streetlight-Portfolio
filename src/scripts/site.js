@@ -113,3 +113,21 @@ export function previewFollow(pv, strip, rows, table){
   }));
   table.addEventListener('mouseleave', () => { off = setTimeout(() => { pv.classList.remove('on'); cancelAnimationFrame(raf); raf = 0; }, 60); });
 }
+
+// ---------- a hello for whoever opens the console ----------
+{
+  const lamp = [
+    '   ┌────╖',
+    '   │   ▀▀▀▀',
+    '   │   /  \\',
+    '   │  /    \\',
+    '   │ /      \\',
+    '   │',
+    '  ─┴─',
+  ].join('\n');
+  try {
+    console.log('%c' + lamp, 'color:#ff4d1a;font-family:monospace;line-height:1.2');
+    console.log('%cHand built by Streetlight.%c\nCurious how something works? Say hi: contact@studiostreetlight.com',
+      'font:14px/1.6 monospace;color:inherit', 'font:12px/1.6 monospace;color:#9a978f');
+  } catch(e){}
+}
