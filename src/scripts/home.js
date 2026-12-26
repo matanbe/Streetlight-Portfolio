@@ -1738,11 +1738,11 @@ readParams();
     else if (n.nodeType === 1) wrap(n); }); };
   wrap(p);
   const words = [...p.querySelectorAll('.w')];
-  const R = () => Math.max(60, p.getBoundingClientRect().height * .2);          // how wide the light falls on the text
+  const R = () => { const so = p.querySelector('.so'); return Math.max(60, p.getBoundingClientRect().height * .2, so ? so.getBoundingClientRect().width * .62 : 0); };   // how wide the light falls on the text (always wide enough for "stand out")
   const STARTS = [[0.76, 1.060], [0.174, 1.060], [0.5, 1.45], [0.5, -0.2]];      // one start point per lamp head (relative to the paragraph)
-  // phones: the text wraps differently — aim the first light under "stand out" wherever it lands
+  // the first light always starts under "stand out", wherever the line wraps it
   const startFor = k => { const s = STARTS[k % STARTS.length].slice();
-    if (k === 0 && innerWidth <= 800){ const so = p.querySelector('.so'), r = p.getBoundingClientRect();
+    if (k === 0){ const so = p.querySelector('.so'), r = p.getBoundingClientRect();
       if (so && r.width){ const b = so.getBoundingClientRect(); s[0] = (b.left + b.width / 2 - r.left) / r.width; } }
     return s; };
   let X_AT = [0.578, 1.802], xLocked = false;

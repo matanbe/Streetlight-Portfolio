@@ -123,7 +123,7 @@ body.over-snap{cursor:pointer}
 #info .view{pointer-events:auto;font:inherit;background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 2px;margin-top:16px;cursor:pointer;color:var(--ink)}
 #info .view:hover{color:var(--acc);border-color:var(--acc)}
 #stage,#hud,#ctl,#lamp,#page{transition:opacity .5s ease}
-#intro{position:fixed;left:50%;top:50%;width:min(860px,calc(100vw - 48px));transform:translate(-50%,-50%);z-index:4400;pointer-events:none;will-change:opacity,transform}
+#intro{position:fixed;left:50%;top:50%;width:min(calc(clamp(20px,2.9vw,48px) * 15),calc(100vw - 48px));transform:translate(-50%,-50%);z-index:4400;pointer-events:none;will-change:opacity,transform}
 #intro p{font-size:clamp(20px,2.9vw,48px);line-height:1.16;letter-spacing:-.03em;color:var(--ink);font-weight:400}
 #intro em{font-style:normal}
 #intro .w{transition:color .35s ease}
