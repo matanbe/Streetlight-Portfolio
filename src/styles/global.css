@@ -97,7 +97,7 @@ html[data-theme="dusk"] .lt-logo svg [fill="rgb(21,19,14)"]{fill:var(--ink)}
 #burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;border-radius:1px;transition:transform .45s var(--ease),top .45s var(--ease)}
 #burger i:first-child{top:15px} #burger i:last-child{top:23px}
 body.mn-open #burger i:first-child{top:19px;transform:rotate(45deg)} body.mn-open #burger i:last-child{top:19px;transform:rotate(-45deg)}
-#mnav{position:fixed;inset:0;z-index:4999;background:var(--bg);display:none;flex-direction:column;justify-content:space-between;padding:96px var(--gut) 28px;
+#mnav{position:fixed;inset:0;z-index:4999;background:var(--bg);display:none;flex-direction:column;justify-content:flex-start;padding:96px var(--gut) 28px;
       clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);overscroll-behavior:contain}
 body.mn-open #mnav{clip-path:inset(0 0 0 0)}
 .mn-links{list-style:none;border-top:1px solid var(--ink)}
@@ -107,9 +107,9 @@ body.mn-open #mnav{clip-path:inset(0 0 0 0)}
 .mn-links a small{font-size:12px;letter-spacing:0;color:var(--acc);transform:translateY(-1.6em)}
 .mn-links a[aria-current="page"]{color:var(--acc)}
 body.mn-open .mn-links a{transform:none}
-.mn-foot{display:grid;gap:18px;opacity:0;transition:opacity .4s ease .35s}
+.mn-foot{display:grid;gap:18px;margin-top:32px;opacity:0;transition:opacity .4s ease .35s}
 body.mn-open .mn-foot{opacity:1}
-.mn-contact{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:16px;cursor:pointer}
+.mn-contact{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:14px 26px;gap:16px;border-radius:0;justify-self:start;background:var(--ink);color:var(--bg);font-size:16px;cursor:pointer}   /* square, compact, right under the last menu item */
 .mn-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
 .mn-row a{color:var(--ink);text-decoration:none}
 .mn-night{all:unset;display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--ink);font-size:13px}
