@@ -1756,7 +1756,7 @@ readParams();
       const g = k ? grad.cloneNode(true) : grad; g.id = 'beamG' + k; if (k) defs.appendChild(g);
       const c = k ? cone.cloneNode() : cone, pl = k ? pool.cloneNode() : pool; c.style.fill = `url(#beamG${k})`; if (k){ beam.appendChild(c); beam.appendChild(pl); }
       const A = {el: a, rel: startFor(k), k, drag: false};
-      a.addEventListener('pointerdown', e => { A.drag = true; a.classList.add('drag'); a.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); });
+      a.addEventListener('pointerdown', e => { A.drag = true; A.moved = true; a.classList.add('drag'); a.setPointerCapture(e.pointerId); e.preventDefault(); e.stopPropagation(); });
       a.addEventListener('pointermove', e => { if (!A.drag) return; const r = p.getBoundingClientRect();
         A.rel = [Math.max(-.1, Math.min(1.1, (e.clientX - r.left) / r.width)), Math.max(-.3, Math.min(Math.max(1.3 + 120 / r.height, X_AT[1] + .1), (e.clientY - r.top) / r.height))]; });
       const up = () => { A.drag = false; a.classList.remove('drag'); };
@@ -1766,6 +1766,10 @@ readParams();
     }
   }
   ensure(1);
+  // the start point depends on where the line wraps: aim again once the font has loaded and on resize (unless the visitor moved the light)
+  const reAim = () => aims.forEach(A => { if (!A.moved) A.rel = startFor(A.k); });
+  if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(reAim));
+  addEventListener('load', reAim); addEventListener('resize', reAim);
   function draw(){
     const r = p.getBoundingClientRect(), op = +getComputedStyle(intro).opacity;
     const on = op > .02 && lampSvg.style.display !== 'none';
