@@ -1,1 +1,71 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/works",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/archive",
+      "destination": "/playground",
+      "permanent": true
+    },
+    {
+      "source": "/works/showdigs",
+      "destination": "/work/showdigs",
+      "permanent": true
+    },
+    {
+      "source": "/works/kayma-stories",
+      "destination": "/work/kayma-stories",
+      "permanent": true
+    },
+    {
+      "source": "/works/geoquant",
+      "destination": "/work/geoquant",
+      "permanent": true
+    },
+    {
+      "source": "/works/content-lab",
+      "destination": "/work/content-lab",
+      "permanent": true
+    },
+    {
+      "source": "/works/cognit",
+      "destination": "/work/cognit",
+      "permanent": true
+    },
+    {
+      "source": "/works/traffic-report",
+      "destination": "/work/the-traffic-report",
+      "permanent": true
+    },
+    {
+      "source": "/works/superwise",
+      "destination": "/work/superwise",
+      "permanent": true
+    },
+    {
+      "source": "/works/spni",
+      "destination": "/work/spni",
+      "permanent": true
+    },
+    {
+      "source": "/works/napoleon-journeys",
+      "destination": "/work/napoleon-journeys",
+      "permanent": true
+    },
+    {
+      "source": "/works/museum-decade-report",
+      "destination": "/work/science-museum",
+      "permanent": true
+    },
+    {
+      "source": "/works/:slug*",
+      "destination": "/work",
+      "permanent": true
+    }
+  ]
+}
