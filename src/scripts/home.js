@@ -1667,7 +1667,11 @@ document.querySelectorAll('#more .m-row:not(.m-head)').forEach((r, i) => {
 // ---------------- video reel: the header frame grows into a full-screen player ----------------
 (function(){
   const btn = document.getElementById('reel'), rp = document.getElementById('reelPlayer');
-  const stageEl = rp.querySelector('.rp-stage'), vid = rp.querySelector('video'), thumb = btn.querySelector('video');
+  const stageEl = rp.querySelector('.rp-stage');
+  // the full reel with sound plays from YouTube; the player is added after the click (so it may start with sound) and removed on close
+  const ytOpen = () => { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${stageEl.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Streetlight reel'; stageEl.appendChild(f); };
+  const ytClose = () => stageEl.querySelectorAll('iframe').forEach(f => f.remove());
   const box = r => ({left:r.left, top:r.top, width:r.width, height:r.height});
   const target = () => { const w = Math.min(innerWidth * .86, (innerHeight * .8) * 16/9), h = w * 9/16; return {left:(innerWidth-w)/2, top:(innerHeight-h)/2, width:w, height:h}; };
   const set = (r) => Object.assign(stageEl.style, {left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px'});
@@ -1678,14 +1682,13 @@ document.querySelectorAll('#more .m-row:not(.m-head)').forEach((r, i) => {
     if (busy || open) return; busy = true;
     const from = box(btn.querySelector('video').getBoundingClientRect());
     rp.classList.add('open'); set(from); void rp.offsetWidth; rp.classList.add('bg');
-    try { vid.currentTime = thumb.currentTime || 0; } catch(e){}
     await anim(from, target()); stageEl.getAnimations().forEach(a=>a.cancel()); set(target());
-    vid.muted = false; vid.play().catch(()=>{ vid.muted = true; vid.play().catch(()=>{}); });
+    ytOpen();
     open = true; busy = false;
   });
   async function close(){
     if (busy || !open) return; busy = true;
-    vid.pause(); rp.classList.remove('bg');
+    ytClose(); rp.classList.remove('bg');
     await anim(box(stageEl.getBoundingClientRect()), box(btn.querySelector('video').getBoundingClientRect()));
     stageEl.getAnimations().forEach(a=>a.cancel()); rp.classList.remove('open'); open = false; busy = false;
   }
