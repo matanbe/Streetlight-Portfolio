@@ -8,7 +8,7 @@ export async function GET({ site }: { site: URL }){
   const lines = [
     '# Streetlight',
     '',
-    '> Streetlight is an independent design studio in Israel, run by Matan Ben David, designing products, websites and brands for startups, enterprises, nonprofits and anyone who values high quality design.',
+    '> Streetlight is an independent design studio in Tel Aviv, run by Matan Ben David, designing products, websites and brands for startups, enterprises, nonprofits and anyone who values high quality design.',
     '',
     'Streetlight is a one-man studio: Matan does the work himself, from the first call to launch day, with 12 years of designing, directing and building digital products. Services: art direction, product design, websites, branding, motion, illustration, pitch decks and marketing.',
     '',

@@ -8,16 +8,16 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 interface Props { title?: string; description?: string; lang?: string; footer?: boolean; bare?: boolean; enter?: boolean }
-const { title, description = 'Streetlight is an independent design studio in Israel, designing products, websites and brands for startups, enterprises, nonprofits and anyone who values high quality design.', lang = 'en', footer = true, bare = false, enter = false } = Astro.props;
+const { title, description = 'Streetlight is an independent design studio in Tel Aviv, designing products, websites and brands for startups, enterprises, nonprofits and anyone who values high quality design.', lang = 'en', footer = true, bare = false, enter = false } = Astro.props;
 import { getSettings } from '../lib/cms';
 const { email, socials } = await getSettings();
 const site = new URL('/', Astro.site).href;
 // who the studio is, for search engines and AI answers (the same facts as the About page)
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'ProfessionalService', '@id': site + '#studio', name: 'Streetlight', alternateName: 'Streetlight Studio', url: site, email,
-    description: 'An independent design studio in Israel, designing products, websites and brands for startups, enterprises, nonprofits and anyone who values high quality design.',
+    description: 'An independent design studio in Tel Aviv, designing products, websites and brands for startups, enterprises, nonprofits and anyone who values high quality design.',
     image: new URL('/og.png', Astro.site).href, logo: new URL('/favicon.svg', Astro.site).href,
-    address: { '@type': 'PostalAddress', addressCountry: 'IL' }, areaServed: 'Worldwide',
+    address: { '@type': 'PostalAddress', addressLocality: 'Tel Aviv', addressCountry: 'IL' }, areaServed: 'Worldwide',
     founder: { '@id': site + '#matan' },
     knowsAbout: ['Art direction', 'Product design', 'UI design', 'Web design', 'Web development', 'Branding', 'Motion design', 'Illustration', 'Pitch decks'],
     sameAs: (socials || []).map((s: any) => s.url) },
