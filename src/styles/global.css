@@ -192,6 +192,9 @@ html[data-theme="dusk"] .site-foot{background:transparent}
 .m-btn{font:inherit;font-size:14px;color:#1b1b1b;text-decoration:none;border:1px solid #1b1b1b;border-radius:999px;padding:5px 12px;white-space:nowrap;background:none;cursor:pointer;transition:background .25s,color .25s}
 .m-btn:hover{background:#1b1b1b;color:#fff}
 .m-btn.solid{background:#1b1b1b;color:#fff} .m-btn.solid:hover{background:#fff;border-color:#fff;color:var(--acc)}
+html[data-theme="dusk"] .m-btn{color:var(--ink);border-color:var(--ink);background:none}   /* dusk: outlined light grey */
+html[data-theme="dusk"] .m-btn.solid{background:var(--ink);border-color:var(--ink);color:#111}
+html[data-theme="dusk"] .m-btn:hover,html[data-theme="dusk"] .m-btn.solid:hover{background:#fff;border-color:#fff;color:#111 !important}
 /* touch: no hover — the row itself is the link */
 @media (hover:none){ .m-acts{display:none} }
 
