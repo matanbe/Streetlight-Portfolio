@@ -17,7 +17,7 @@ let li = 0;
 const letters = (s: string) => s.split(/(\s+)/).map(w => /^\s+$/.test(w) || !w ? w : `<span class="tw">${[...w].map(c => `<span class="tc" style="--i:${li++}">${c}</span>`).join('')}</span>`).join('');
 const tagHTML = `${letters(t1)}<br>${letters('be ' + t2)}`;
 ---
-<div id="mnav" aria-hidden="true">
+<div id="mnav" aria-hidden="true" inert>
   <ul class="mn-links">
     {LINKS.map((l, k) => <li><a href={l.href} style={`--k:${k}`} aria-current={cur(l.href)}><span>{l.label}</span><small>{String(k + 1).padStart(2, '0')}</small></a></li>)}
   </ul>

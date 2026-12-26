@@ -277,7 +277,7 @@ page.innerHTML =
   `<section class="intro"><div class="tag"><small>scroll ↓</small>Intro</div></section>` +
   SECTIONS.map((s,i)=>`<section data-i="${i}"><div class="tag"><small>section ${String(i+1).padStart(2,'0')}</small>${s}</div></section>`).join('') +
   `<section class="outro"></section>` +
-  `<section id="more"><div class="m-in"><div class="m-top"><div><div class="idx">More work</div><h2>Past projects</h2></div><a class="fx m-all" href="/work"><span class="l-txt">View all</span><span class="l-arr"><i>→</i><i>→</i></span></a></div><div class="m-table" role="table"><div class="m-row m-head" role="row"><span>Project</span><span>Industry</span><span></span></div>${window.__SL.moreRows}</div></div><div id="mpv" aria-hidden="true"><div class="strip">${window.__SL.morePv || ''}</div></div></div></section>` +
+  `<section id="more"><div class="m-in"><div class="m-top"><div><div class="idx">More work</div><h2>Past projects</h2></div><a class="fx m-all" href="/work"><span class="l-txt">View all</span><span class="l-arr"><i>→</i><i>→</i></span></a></div><div class="m-table"><div class="m-row m-head" aria-hidden="true"><span>Project</span><span>Industry</span><span></span></div>${window.__SL.moreRows}</div></div><div id="mpv" aria-hidden="true"><div class="strip">${window.__SL.morePv || ''}</div></div></div></section>` +
   `<section id="about">
      <div class="ab-in">
        <div class="rv idx fil">About</div>
@@ -1884,7 +1884,7 @@ readParams();
   document.querySelectorAll(GRAYS).forEach(e => e.classList.add('tr', 'tr--gray'));
   const items = [...document.querySelectorAll('.tr')].map(el => {
     const end = rgb(getComputedStyle(el).color), start = el.classList.contains('tr--clear') ? tok('--bg') : GRAY;
-    el.setAttribute('aria-label', el.textContent);
+    const label = el.textContent; if (/^H[1-6]$/.test(el.tagName)) el.setAttribute('aria-label', label);
     // wrap each letter (words kept whole so lines don't break mid-word)
     const walk = node => [...node.childNodes].forEach(n => {
       if (n.nodeType === 3){ const f = document.createDocumentFragment();
@@ -1895,6 +1895,7 @@ readParams();
         n.replaceWith(f); }
       else if (n.nodeType === 1) walk(n); });
     walk(el);
+    if (!/^H[1-6]$/.test(el.tagName)){ const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = label; el.append(sr); }
     const words = [...el.querySelectorAll('.trw')], chars = [...el.querySelectorAll('.trc')];
     return {el, chars, words, cw: chars.map(c => words.indexOf(c.parentNode)), ks: null, start, end, last: -1};
   });

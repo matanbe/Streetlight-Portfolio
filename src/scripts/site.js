@@ -56,7 +56,7 @@ document.querySelectorAll('.m-row:not(.m-head)').forEach(rowHover);
   if (menu && btn){
     const isOpen = () => document.body.classList.contains('mn-open');
     const set = open => {
-      document.body.classList.toggle('mn-open', open); btn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open);
+      document.body.classList.toggle('mn-open', open); btn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); menu.inert = !open;
       root.style.overflow = open ? 'hidden' : '';
     };
     btn.addEventListener('click', () => set(!isOpen()));
