@@ -1947,8 +1947,8 @@ readParams();
 document.querySelectorAll('.ft-y').forEach(e => e.textContent = new Date().getFullYear());
 document.querySelectorAll('#foot [data-logo]').forEach(initLogo);   // the footer is built here, after site.js set up the wordmarks
 
-// H toggles the dev tools (test pages in the nav, the controls panel) — not while typing in a field
-addEventListener('keydown', e => {
+// H toggles the dev tools (test pages in the nav, the controls panel) — local dev only, never on the live site, and not while typing in a field
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) addEventListener('keydown', e => {
   if (e.key.toLowerCase() !== 'h' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
   document.body.classList.toggle('dev');
