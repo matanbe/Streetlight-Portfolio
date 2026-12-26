@@ -16,6 +16,7 @@ const framesOf = (p: any) => { const out: string[] = p.hero?.url ? [p.hero.url] 
 const count = (t: string | null) => t ? projects.filter(p => p.disciplines.includes(t)).length : projects.length;
 ---
 <Base title="All projects" enter description="Selected brand, web and product work by Streetlight.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Streetlight projects', itemListElement: projects.filter(p => p.hasCase).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: new URL(`/work/${p.id}`, Astro.site).href })) })} />
   <section class="page">
     <h1>All projects <em id="count">({projects.length})</em></h1>
     <nav class="chips" id="filters" aria-label="Filter by discipline">

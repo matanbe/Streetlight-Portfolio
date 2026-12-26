@@ -26,6 +26,10 @@ const ld = {
   creator: { '@type': 'Organization', name: 'Streetlight', url: home.href, founder: { '@type': 'Person', name: 'Matan Ben David' } },
   isPartOf: { '@type': 'WebSite', name: 'Streetlight', url: home.href },
 };
+const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Streetlight', item: home.href },
+  { '@type': 'ListItem', position: 2, name: 'Work', item: new URL('/work', Astro.site).href },
+  { '@type': 'ListItem', position: 3, name: p.name, item: url.href } ] };
 ---
 <!doctype html>
 <html lang="en"><head>
@@ -38,6 +42,7 @@ const ld = {
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content={og}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbs)} />
   <script is:inline define:vars={{ to }}>location.replace(to);</script>
   <style>body{background:#f3f2ee;color:#1b1b1b;font:14px/1.6 ui-monospace,monospace;padding:24px;max-width:60ch}h1,h2{font-weight:400}dt{color:#9a978f}dd{margin:0 0 8px}a{color:inherit}</style>
 </head><body>

@@ -9,8 +9,21 @@ const { post, all } = Astro.props;
 const html = post.html;
 const description = post.description;
 const others = all.filter(p => p.id !== post.id);
+// for search engines: the post as an article (date from "6 דצמ׳ 26"), and where it sits on the site
+const HM: Record<string, string> = { 'ינו': '01', 'פבר': '02', 'מרץ': '03', 'אפר': '04', 'מאי': '05', 'יונ': '06', 'יול': '07', 'אוג': '08', 'ספט': '09', 'אוק': '10', 'נוב': '11', 'דצמ': '12' };
+const iso = (() => { const m = /(\d{1,2})\s+(\S+)\s+(\d{2,4})/.exec(post.date || ''); if (!m) return undefined;
+  const mm = HM[m[2].replace(/[׳'"]/g, '').slice(0, 3)]; if (!mm) return undefined; const yy = m[3].length === 2 ? '20' + m[3] : m[3]; return `${yy}-${mm}-${m[1].padStart(2, '0')}`; })();
+const site = new URL('/', Astro.site).href, url = new URL(`/thoughts/${post.id}`, Astro.site).href;
+const ld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BlogPosting', headline: post.title, description, inLanguage: 'he', url, mainEntityOfPage: url, ...(iso ? { datePublished: iso } : {}), ...(post.topic ? { articleSection: post.topic } : {}),
+    image: new URL('/og.png', Astro.site).href, author: { '@type': 'Person', '@id': site + '#matan', name: 'Matan Ben David' }, publisher: { '@id': site + '#studio' } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Streetlight', item: site },
+    { '@type': 'ListItem', position: 2, name: 'Thoughts', item: new URL('/thoughts', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: post.title, item: url } ] } ] };
 ---
 <Base title={post.title} description={description} lang="he" enter>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <section class="post" dir="rtl" lang="he">
     <div class="a-head">
       <a class="back" href="/thoughts"><span>→</span> חזרה</a>
