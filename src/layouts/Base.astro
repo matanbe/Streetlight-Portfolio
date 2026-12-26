@@ -26,6 +26,8 @@ const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': site + '#site', name: 'Streetlight', url: site, publisher: { '@id': site + '#studio' } },
 ] };
 const full = title ? `${title} — Streetlight` : 'Streetlight — Digital assets you’ll be proud to own';
+// the clean address Google should index: no .html, no /index (Vercel serves clean URLs)
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/', Astro.site).href;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -50,12 +52,12 @@ const full = title ? `${title} — Streetlight` : 'Streetlight — Digital asset
   <meta property="og:title" content={full}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
-  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
+  <meta property="og:url" content={canonical}>
   <meta property="og:image" content={new URL('/og.png', Astro.site)}>
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content={new URL('/og.png', Astro.site)}>
-  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+  <link rel="canonical" href={canonical}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <meta name="theme-color" content="#f3f2ee">
   <!-- day / dusk before the first paint, so there's no flash -->
