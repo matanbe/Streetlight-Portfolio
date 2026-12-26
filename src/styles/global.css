@@ -81,7 +81,9 @@ html.deep body::before{content:'';position:fixed;inset:0;z-index:4899;background
 #contact .l-txt{color:var(--bg)}
 #contact:hover{border-color:var(--acc)}
 html[data-theme="dusk"] #contact:hover,html[data-theme="dusk"] #contact:hover .l-txt{color:var(--bg) !important}
-html[data-theme="dusk"] #top nav a#contact,html[data-theme="dusk"] #about .ab-btn{background:#fff;border-color:#fff}
+html[data-theme="dusk"] #top nav a#contact{background:#fff;border-color:#fff}
+html[data-theme="dusk"] #about .ab-btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}   /* dusk: home buttons match the About page */
+html[data-theme="dusk"] #about .ab-btn.ab-more{background:none;color:var(--ink);border-color:var(--ink)}
 
 /* the Streetlight wordmark (Lottie): the i turns into a streetlight on hover */
 .lt-logo{display:block;aspect-ratio:400/220;margin:-4px -2px}
