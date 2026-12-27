@@ -247,6 +247,7 @@ body.info-hold #info{opacity:0 !important;transition:none}
 .p-live::before{content:"";position:absolute;inset:0;background:var(--acc);border-radius:inherit;transform:scaleX(0);transform-origin:left;
           transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
 .p-live:hover{border-color:var(--acc)}
+.p-live,.p-live::before{border-radius:0 !important}   /* square, like the site's other buttons */
 .p-live:hover::before{transform:scaleX(1)}
 .p-live .l-arr{position:relative;width:14px;height:14px;overflow:hidden;display:inline-block}
 .p-live .l-arr i{position:absolute;inset:0;font-style:normal;line-height:14px;text-align:center;transition:transform .45s cubic-bezier(.7,0,.2,1)}
