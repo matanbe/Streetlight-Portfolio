@@ -23,7 +23,7 @@ const tagHTML = `${letters(t1)}<br>${letters('be ' + t2)}`;
   </ul>
   <div class="mn-foot">
     <button class="mn-contact" type="button">Let’s talk <span>→</span></button>
-    <div class="mn-row"><a href={`mailto:${email}`}>{email}</a><button class="mn-night" type="button" aria-pressed="false"><span class="mn-dot"></span><b>Lights</b></button></div>
+    <div class="mn-row"><a href="mailto:contact@studiostreetlight.com?subject=Hey%20Streetlight">contact@studiostreetlight.com</a><button class="mn-night" type="button" aria-pressed="false"><span class="mn-dot"></span><b>Lights</b></button></div>
   </div>
 </div>
 <header id="top">
@@ -31,7 +31,7 @@ const tagHTML = `${letters(t1)}<br>${letters('be ' + t2)}`;
     {LINKS.map(l => <a href={l.href} aria-current={cur(l.href)}>{l.label}</a>)}
     <a id="contact" class="fx solid" href="#contact" data-nav="contact"><span class="l-txt">Contact</span></a>
   </nav>
-  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="bg-layers" viewBox="0 0 37 20" aria-hidden="true"><polygon points="12.5,10 36,10 24.5,19 1,19"/><polygon points="12.5,5.5 36,5.5 24.5,14.5 1,14.5"/><polygon points="12.5,1 36,1 24.5,10 1,10"/></svg><i></i><i></i></button>
   <div class="brand"><div class="b-txt">
     <a class="logo" href="/" aria-label="Streetlight — home"><span class="lt-logo" data-logo aria-hidden="true" set:html={logoStatic}></span></a>
     <p class="tagline" aria-label={tagline} set:html={tagHTML}></p>

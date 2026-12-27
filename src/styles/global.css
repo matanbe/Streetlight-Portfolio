@@ -95,8 +95,8 @@ html[data-theme="dusk"] .lt-logo svg [fill="rgb(21,19,14)"]{fill:var(--ink)}
 /* ---------- mobile: burger + full-screen menu ---------- */
 #burger{display:none;position:relative;width:40px;height:40px;margin:-8px -10px 0 0;background:none;border:0;cursor:pointer;color:var(--ink)}
 #burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;border-radius:1px;transition:transform .45s var(--ease),top .45s var(--ease)}
-#burger i:first-child{top:15px} #burger i:last-child{top:23px}
-body.mn-open #burger i:first-child{top:19px;transform:rotate(45deg)} body.mn-open #burger i:last-child{top:19px;transform:rotate(-45deg)}
+#burger i:first-of-type{top:15px} #burger i:last-of-type{top:23px}
+body.mn-open #burger i:first-of-type{top:19px;transform:rotate(45deg)} body.mn-open #burger i:last-of-type{top:19px;transform:rotate(-45deg)}
 #mnav{position:fixed;inset:0;z-index:4999;background:var(--bg);display:none;flex-direction:column;justify-content:flex-start;padding:96px var(--gut) 28px;
       clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);overscroll-behavior:contain}
 body.mn-open #mnav{clip-path:inset(0 0 0 0)}
@@ -120,7 +120,14 @@ html[data-theme="dusk"] .mn-dot{background:#ffc56a;border-color:#ffc56a;box-shad
   #top nav a:not(#contact){display:none}   /* phones: Contact stays, to the right of the burger */
   #top nav{gap:0}
   #top{justify-content:flex-start;align-items:center} #top .brand{margin-right:auto} #burger{margin:0}
-  #contact{padding:5px 12px;font-size:13px;margin-left:10px}
+  #contact{padding:5px 12px;font-size:13px;margin-left:0}
+  /* phones: logo · Contact · menu (stacked layers, like the cards elsewhere on the site); open, the layers give way to an X */
+  #top .brand{order:2} #top nav{order:1} #burger{order:0;width:44px;margin-left:10px}   /* the header runs right-to-left: the menu ends up rightmost */
+  #burger .bg-layers{position:absolute;left:5px;top:10px;width:34px;height:auto;overflow:visible;transition:opacity .3s,transform .45s var(--ease)}
+  #burger .bg-layers polygon{fill:var(--bg);stroke:currentColor;stroke-width:1.2;stroke-linejoin:miter;vector-effect:non-scaling-stroke;transition:transform .45s var(--ease)}
+  #burger:hover .bg-layers polygon:nth-child(1){transform:translateY(1.5px)} #burger:hover .bg-layers polygon:nth-child(3){transform:translateY(-1.5px)}
+  #burger i{opacity:0;transition:opacity .3s,transform .45s var(--ease),top .45s var(--ease)}
+  body.mn-open #burger .bg-layers{opacity:0;transform:scale(.8)} body.mn-open #burger i{opacity:1}
 }
 @media (max-width:440px){ #top .tagline{display:none} }
 @media (max-width:800px){
