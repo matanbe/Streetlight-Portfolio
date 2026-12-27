@@ -2083,3 +2083,18 @@ html[data-theme="dusk"] .wrap.on .hl{--hairline-hi:${P.acc}}`;
       slFilament(parts, el => el.matches('p') ? 260 : 0); }, {threshold: .35});
     io.observe(document.getElementById('about')); }
 }
+
+// phones: the active card sits just above the project text (one unit with it), not up by the lamp; follows the text's height per project
+(() => {
+  if (!matchMedia('(max-width:800px)').matches) return;
+  const st = document.getElementById('stage'), info = document.getElementById('info'); if (!st || !info) return;
+  st.style.transition = 'opacity .5s ease, transform .45s cubic-bezier(.7,0,.2,1)';
+  let y = 0;
+  const place = () => { const top = info.getBoundingClientRect().top; if (!top) return;
+    // the biggest card on screen is the active one: move the stage so its bottom ends 32px above the text
+    const f = [...st.querySelectorAll('.face')].map(e => e.getBoundingClientRect()).filter(b => b.width > 0 && b.bottom > 0 && b.top < innerHeight).sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    if (!f || +getComputedStyle(info).opacity < .5) return;
+    const cur = new DOMMatrix(getComputedStyle(st).transform).m42, d = Math.round(top - 32 - f.bottom); if (Math.abs(d) < 2) return;
+    y = Math.round(cur + d); st.style.transform = `translateY(${y}px)`; };
+  new ResizeObserver(place).observe(info); addEventListener('resize', place); addEventListener('scroll', () => { (place.t || []).forEach(clearTimeout); place.t = [150, 700, 1400].map(ms => setTimeout(place, ms)); }, {passive: true});   // again once the cards have settled setTimeout(place, 600);
+})();
