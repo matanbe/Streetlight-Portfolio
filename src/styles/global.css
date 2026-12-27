@@ -234,9 +234,9 @@ html.sl-red #top,html.sl-nav #top{view-transition-name:site-top}
 .site-foot .soc a::before{content:"";position:absolute;inset:0;background:var(--bg);border:1px solid var(--ink);transform:skewY(30deg);transform-origin:0 0;transition:background .25s,border-color .25s;z-index:-1}
 .site-foot .soc a span{position:relative;transform:translateY(calc(var(--w) * .29));transition:opacity .3s}
 .site-foot .soc a:not(:first-child) span{opacity:0}   /* stacked: only the top card's label shows */
-.site-foot .soc:hover a span,.site-foot .soc:focus-within a span{opacity:1}
-.site-foot .soc:hover a,.site-foot .soc:focus-within a{margin-left:var(--gap)}
-.site-foot .soc:hover a:first-child,.site-foot .soc:focus-within a:first-child{margin-left:0}
+.site-foot .soc:hover a span,.site-foot .soc:focus-within a span,.site-foot .soc.open a span{opacity:1}
+.site-foot .soc:hover a,.site-foot .soc:focus-within a,.site-foot .soc.open a{margin-left:var(--gap)}
+.site-foot .soc:hover a:first-child,.site-foot .soc:focus-within a:first-child,.site-foot .soc.open a:first-child{margin-left:0}
 .site-foot .soc a:hover{color:var(--bg);transform:translateY(-3px)}
 .site-foot .soc a:hover::before{background:var(--acc);border-color:var(--acc)}
 /* each card is its own layer, the left one on top, so a card hides the labels of the cards behind it */

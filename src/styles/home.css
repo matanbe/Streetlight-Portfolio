@@ -329,6 +329,7 @@ body.info-hold #info{opacity:0 !important;transition:none}
 .nx-tag{font-style:normal;line-height:16px;position:absolute;top:-9px;left:calc(var(--p,0)*100%);transform:translateX(calc(var(--p,0)*-100%));white-space:nowrap;
           font-size:11px;background:var(--acc);border:1px solid var(--acc);border-radius:0;padding:1px 8px;color:#fff}
 .nx-pad{height:38vh}
+@media (max-width:800px){.nx-pad{height:4vh}#project .p-grid{padding-bottom:24px !important}}   /* phones: the footer follows close under Next project, so it's clear the page goes on */
 .p-next.go .nx-name{color:var(--acc)}
 .p-main .p-slides,.p-main .p-next,.p-main .p-rolo{opacity:0;transform:translateY(48px);transition:opacity .3s ease,transform .3s ease}
 #project.below .p-main .p-slides,#project.below .p-main .p-next,#project.below .p-main .p-rolo{opacity:1;transform:none;transition:opacity .7s ease,transform 1s cubic-bezier(.2,.7,.1,1)}

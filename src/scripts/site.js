@@ -131,3 +131,10 @@ export function previewFollow(pv, strip, rows, table){
       'font:14px/1.6 monospace;color:inherit', 'font:12px/1.6 monospace;color:#9a978f');
   } catch(e){}
 }
+
+// touch screens: the first tap on the stacked social cards fans them out, a second tap follows the link; they fold back after 5s
+if (matchMedia('(hover:none)').matches) document.addEventListener('click', e => {
+  const a = e.target.closest('.site-foot .soc a'); if (!a) return;
+  const soc = a.closest('.soc'); if (soc.classList.contains('open')) return;
+  e.preventDefault(); soc.classList.add('open'); clearTimeout(soc._t); soc._t = setTimeout(() => soc.classList.remove('open'), 5000);
+}, true);
