@@ -191,7 +191,7 @@ html[data-theme="dusk"] .site-foot{background:transparent}
 .m-acts{position:absolute;right:12px;top:50%;transform:translate(8px,-50%);display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .3s,transform .45s var(--ease);z-index:2}
 .m-row.h .m-acts{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
 .m-row.h .go{opacity:0}
-.m-btn{font:inherit;font-size:14px;color:#1b1b1b;text-decoration:none;border:1px solid #1b1b1b;border-radius:999px;padding:5px 12px;white-space:nowrap;background:none;cursor:pointer;transition:background .25s,color .25s}
+.m-btn{font:inherit;font-size:14px;color:#1b1b1b;text-decoration:none;border:1px solid #1b1b1b;border-radius:0;padding:5px 12px;white-space:nowrap;background:none;cursor:pointer;transition:background .25s,color .25s}
 .m-btn:hover{background:#1b1b1b;color:#fff}
 .m-btn.solid{background:#1b1b1b;color:#fff} .m-btn.solid:hover{background:#fff;border-color:#fff;color:var(--acc)}
 html[data-theme="dusk"] .m-btn{color:var(--ink);border-color:var(--ink);background:none}   /* dusk: outlined light grey */
