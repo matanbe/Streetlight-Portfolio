@@ -887,7 +887,11 @@ const HomeLamps = (function(){
       a2 = easeIO(clamp((scrollY - s1) / Math.max(1, s2 - s1)));
     }
     const midH = bigAbout * .8;
-    if (a1 <= 0){ h = lerp(big, small, t); top = lerp(50, ly, t); }
+    // phones: at the top the lamp stands in the space between the header and the opening line, its base above the text (not over it)
+    let big0 = big, top0 = 50;
+    if (mob){ const it0 = document.getElementById('intro'); if (it0){ const k0 = clamp(scrollY / (innerHeight * .45)), iTop = it0.getBoundingClientRect().top + k0 * 80, hdr = 96, gap = 28;
+      big0 = Math.max(small, Math.min(big, iTop - gap - hdr)); top0 = (iTop - gap - big0 / 2) / innerHeight * 100; } }
+    if (a1 <= 0){ h = lerp(big0, small, t); top = lerp(top0, ly, t); }
     else {
       h = lerp(small, midH, a1) + (bigAbout - midH) * a2;
       top = lerp(ly, 46, a1) + (54 - 46) * a2;
