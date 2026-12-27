@@ -123,8 +123,8 @@ html[data-theme="dusk"] .mn-dot{background:#ffc56a;border-color:#ffc56a;box-shad
   #contact{padding:5px 12px;font-size:13px;margin-left:0}
   /* phones: logo · Contact · menu (stacked layers, like the cards elsewhere on the site); open, the layers give way to an X */
   #top .brand{order:2} #top nav{order:1} #burger{order:0;width:44px;margin-left:10px}   /* the header runs right-to-left: the menu ends up rightmost */
-  #burger .bg-layers{position:absolute;left:5px;top:10px;width:34px;height:auto;overflow:visible;transition:opacity .3s,transform .45s var(--ease)}
-  #burger .bg-layers polygon{fill:var(--bg);stroke:currentColor;stroke-width:1.2;stroke-linejoin:miter;vector-effect:non-scaling-stroke;transition:transform .45s var(--ease)}
+  #burger .bg-layers{position:absolute;left:10px;top:12px;width:25px;height:auto;overflow:visible;transition:opacity .3s,transform .45s var(--ease)}
+  #burger .bg-layers polygon{fill:var(--bg);stroke:currentColor;stroke-width:.9;stroke-linejoin:miter;vector-effect:non-scaling-stroke;transition:transform .45s var(--ease)}
   #burger:hover .bg-layers polygon:nth-child(1){transform:translateY(1.5px)} #burger:hover .bg-layers polygon:nth-child(3){transform:translateY(-1.5px)}
   #burger i{opacity:0;transition:opacity .3s,transform .45s var(--ease),top .45s var(--ease)}
   body.mn-open #burger .bg-layers{opacity:0;transform:scale(.8)} body.mn-open #burger i{opacity:1}
@@ -269,7 +269,6 @@ html.sl-red #top,html.sl-nav #top{view-transition-name:site-top}
   #intro{width:calc(100vw - 40px) !important}
   #project .p-grid{width:calc(100% - 40px) !important;grid-template-columns:minmax(0,1fr) !important}   /* nothing inside may push the column wider than the screen */
   .p-bar,.p-body{padding-left:20px !important;padding-right:20px !important}
-  .hero-slot{margin-left:20px !important;margin-right:20px !important}
   .p-back{left:20px !important}
   .ab-in{padding-left:20px !important;padding-right:20px !important}
   .ab-art{padding-left:20px !important;padding-right:20px !important}
