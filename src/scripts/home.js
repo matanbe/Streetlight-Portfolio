@@ -1607,18 +1607,18 @@ function nxDrive(dy, e){
   if (!projEl.classList.contains('shown') || busy || NX.fired || NX.lock) return;
   // the page stops at its end for a beat (≈0.25s) before extra scroll starts filling the bar, so a fast flick lands on the end instead of shooting through
   if (!atEnd()) NX.endSince = 0;
-  else if (dy > 0 && !e.touches){ const now = performance.now(); if (!NX.endSince) NX.endSince = now; if (now - NX.endSince < 250){ e.preventDefault(); return; } }
+  else if (dy > 0 && !e.touches){ const now = performance.now(); if (!NX.endSince) NX.endSince = now; if (now - NX.endSince < 450){ e.preventDefault(); return; } }
   if ((dy > 0 && atEnd()) || (dy < 0 && NX.p > 0)){
     e.preventDefault(); cancelAnimationFrame(NX.raf);
-    nxSet(NX.p + dy / 900); nxIdle();
+    nxSet(NX.p + dy / 1800); nxIdle();   // about twice the scroll it used to take, so it can't happen by accident
   }
 }
 projEl.addEventListener('wheel', e => nxDrive(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY, e), {passive:false});
 let nxTouchY = null;
-projEl.addEventListener('touchstart', e => { nxTouchY = e.touches[0].clientY; }, {passive:true});
-projEl.addEventListener('touchmove', e => { if (nxTouchY == null) return; const y = e.touches[0].clientY; nxDrive((nxTouchY - y) * 4.5, e); nxTouchY = y; }, {passive:false});
+projEl.addEventListener('touchstart', e => { nxTouchY = atEnd() ? e.touches[0].clientY : null; }, {passive:true});   // only a new swipe that starts at the end fills the bar (a flick that runs into the end doesn't)
+projEl.addEventListener('touchmove', e => { if (nxTouchY == null) return; const y = e.touches[0].clientY; nxDrive((nxTouchY - y) * 2.6, e); nxTouchY = y; }, {passive:false});
 // let go past halfway → it carries on to the next project
-projEl.addEventListener('touchend', () => { nxTouchY = null; if (NX.p >= .45 && !NX.fired){ clearTimeout(NX.idle); (function on(){ if (NX.fired) return; nxSet(NX.p + .06); if (!NX.fired) requestAnimationFrame(on); })(); } });
+projEl.addEventListener('touchend', () => { nxTouchY = null; if (NX.p >= .75 && !NX.fired){ clearTimeout(NX.idle); (function on(){ if (NX.fired) return; nxSet(NX.p + .06); if (!NX.fired) requestAnimationFrame(on); })(); } });
 addEventListener('keydown', e => { if (openIdx >= 0 && ['ArrowDown','PageDown',' '].includes(e.key) && atEnd()){ e.preventDefault(); nxSet(NX.p + .12); nxIdle(); } });
 
 
