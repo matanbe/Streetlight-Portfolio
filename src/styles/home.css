@@ -83,8 +83,10 @@ body.in-tail #stage{opacity:0}
   .rolo .knob1,.rolo .knob1 .rot{background:var(--acc) !important}   /* phones: the knob is all red, its dots black, so it reads as the thing to turn */
   .rolo .knob1 i{background:var(--ink) !important}
   .rolo .disc .rot::before{background:var(--ink) !important}
-  .rolo .card,.rolo .disc,.rolo .fc,.rolo .cyl,.rolo .lside{border-width:1.5px !important}   /* the rolodex is drawn small here: thicker lines so none drop out */
-  .rolo .axle{border-top-width:1.5px}
+  .rolo .card,.rolo .disc,.rolo .fc,.rolo .cyl,.rolo .lside,.rolo .k-hole{border-width:2px !important}   /* the rolodex is drawn small here: stronger lines so none drop out */
+  .rolo .axle{border-top-width:2px}
+  .rolo .spring path{stroke-width:1.8}
+  .rolo svg.leg path.st{stroke-width:2.6}
   .s-cap{display:grid;gap:4px;margin-top:12px;font-size:13px;line-height:1.5}
   .s-cap b{font-weight:400;font-size:15px;color:var(--ink)}
   .s-cap span{color:var(--ink)}   /* phones: the text over each part in black, like the project's own text */
