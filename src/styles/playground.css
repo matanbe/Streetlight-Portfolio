@@ -68,9 +68,7 @@ html[data-theme="dusk"] .lamp .f{fill:var(--l-plate,#0a152e)}
 #detail{position:fixed;left:24px;bottom:40px;z-index:4500;min-height:3em}
 #detail b{font-weight:400;font-size:18px;display:block}
 #detail span{color:var(--mute)}
-#detail:not(:empty){background:#fff;border:1px solid var(--ink);padding:10px 14px;min-height:0}   /* the frame's name and tags on a white card, readable over the tiles */
-#detail:empty{display:none}
-html[data-theme="dusk"] #detail:not(:empty){background:var(--bg)}
+#detail{display:none !important}   /* the frame's number and tags: not shown, on any screen */
 #ctl{position:fixed;right:16px;bottom:100px;z-index:100002;background:var(--bg);border:1px solid var(--ink);width:240px;max-height:calc(100vh - 220px);overflow:auto}
 #ctl .row.save{position:sticky;bottom:0;background:var(--bg);padding:8px 0 6px;margin:0 -10px -10px;padding-left:10px;border-top:1px solid var(--ink);z-index:2}
 #ctl summary{cursor:pointer;padding:8px 10px;list-style:none}

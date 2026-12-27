@@ -101,7 +101,7 @@ export function mountRolodexPhone(g, { T, P, start = 0, hl = -1, cardHTML }){
 
   // ---- easter egg: tap it too fast and it breaks (on desktop you shake it) ----
   // the knob pops off on a coiled spring and lands on its side, the cards come loose and flop over; it stays broken until the project is opened again
-  const TAPS = 5, WITHIN = 1500; let taps = [], BK = null;
+  const TAPS = 6, GAP = 450; let taps = 0, lastTap = 0, BK = null;   // six taps in a row, each within .45s of the one before; any pause starts the count again
   const bez = (x1, y1, x2, y2) => x => { let s = x; const f = (s, a, b) => 3 * s * (1 - s) ** 2 * a + 3 * s * s * (1 - s) * b + s ** 3; for (let i = 0; i < 6; i++){ const d = 3 * (1 - s) ** 2 * x1 + 6 * s * (1 - s) * (x2 - x1) + 3 * s * s * (1 - x2); if (Math.abs(d) < 1e-4) break; s = clamp(s - (f(s, x1, x2) - x) / d); } return f(s, y1, y2); };
   const keys = (K, k) => { const n = K.length - 1, i = Math.min(n - 1, Math.floor(k * n)), f = k * n - i; return Array.isArray(K[0]) ? K[i].map((v, j) => v + (K[i + 1][j] - v) * f) : K[i] + (K[i + 1] - K[i]) * f; };
   const easePop = bez(.3, .1, .5, 1), easeFlop = bez(.55, 0, .8, .4), easeOut = bez(0, 0, .58, 1), GROUND = P.legH - 6;
@@ -189,7 +189,7 @@ export function mountRolodexPhone(g, { T, P, start = 0, hl = -1, cardHTML }){
     else st.target = q.t0 + (q.x0 - e.clientX) / 80;
     kick(); });
   const end = e => { if (!q) return; const tap = !q.moved && e.type === 'pointerup'; q = null; st.held = false; st.target = Math.round(st.target) + (tap ? 1 : 0);
-    if (tap){ const now = performance.now(); taps = [...taps.filter(x => now - x < WITHIN), now]; if (taps.length >= TAPS) return breakIt(); }
+    if (tap){ const now = performance.now(); taps = now - lastTap < GAP ? taps + 1 : 1; lastTap = now; if (taps >= TAPS) return breakIt(); } else taps = 0;
     kick(); };
   g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
 
