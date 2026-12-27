@@ -275,3 +275,12 @@ html.sl-red #top,html.sl-nav #top{view-transition-name:site-top}
   .ab-art{padding-left:20px !important;padding-right:20px !important}
   #hint,#detail{left:20px !important}
 }
+/* phones: the socials as joined square tabs (like the nav), each label always visible */
+@media (max-width:800px){
+  .site-foot .soc{height:auto;align-items:stretch}
+  .site-foot .soc a,.site-foot .soc:hover a,.site-foot .soc.open a{width:auto;height:auto;min-width:44px;padding:10px 14px;margin-left:-1px !important;border:1px solid var(--ink);background:var(--bg);transform:none !important;z-index:auto}
+  .site-foot .soc a:first-child{margin-left:0 !important}
+  .site-foot .soc a::before{display:none}
+  .site-foot .soc a span,.site-foot .soc a:not(:first-child) span{opacity:1;transform:none}
+  .site-foot .soc a:active{background:var(--acc);border-color:var(--acc);color:#fff}
+}
