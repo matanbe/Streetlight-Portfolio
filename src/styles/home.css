@@ -86,7 +86,7 @@ body.in-tail #stage{opacity:0}
   .rolo .card,.rolo .disc,.rolo .fc,.rolo .cyl,.rolo .lside{border-width:1.5px !important}   /* the rolodex is drawn small here: thicker lines so none drop out */
   .rolo .axle{border-top-width:1.5px}
   .s-cap{display:grid;gap:4px;margin-top:12px;font-size:13px;line-height:1.5}
-  .s-cap b{font-weight:400;font-size:15px}
+  .s-cap b{font-weight:400;font-size:15px;color:var(--ink)}
   .s-cap span{color:var(--ink)}   /* phones: the text over each part in black, like the project's own text */
 }
 #about{height:auto;min-height:calc(100vh - 96px);position:relative;z-index:4000;background:transparent;border-top:1px solid var(--ink);padding:160px 48px 40px;display:flex;align-items:center}   /* exactly the screen above the footer: at the end of the scroll the text sits whole, level with the middle of the lamp */

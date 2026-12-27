@@ -1411,7 +1411,7 @@ function slideFx(){
   const mid = innerHeight / 2;
   slides.forEach(sl => {
     const r = sl.getBoundingClientRect(), d = Math.abs(r.top + r.height/2 - mid) / innerHeight;
-    const k = Math.min(1, d * 1.6);
+    const k = innerWidth <= 800 ? 0 : Math.min(1, d * 1.6);   // phones: no scale or fade, every image at full size
     sl.style.transform = `scale(${1 - .08*k})`; sl.style.opacity = 1 - .55*k;
     sl.classList.toggle('at', d < .18);
   });
