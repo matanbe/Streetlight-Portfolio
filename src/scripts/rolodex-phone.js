@@ -7,7 +7,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ss = x => x * x 
 const VIEW = 45;                                                        // the card angle that points straight at the viewer
 
 export function mountRolodexPhone(g, { T, P, start = 0, hl = -1, cardHTML }){
-  const M = T.length, W = P.cardW, H = P.cardH, XL = W / 2 + 24, KR = P.knob / 2, SPREAD = 13, LINE = 1.2;
+  const M = T.length, W = P.cardW, H = P.cardH, XL = W / 2 + 24, KR = P.knob / 2, SPREAD = 13, LINE = 1;
   const mod = (i, n) => ((i % n) + n) % n;
   g.classList.add('flat2d'); g.style.transform = '';
   g.innerHTML = '<canvas aria-hidden="true"></canvas><div class="k-hit"></div><div class="probe" aria-hidden="true"></div>';

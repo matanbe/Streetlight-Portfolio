@@ -685,7 +685,7 @@ html[data-theme="dusk"] .rolo .card.proj .nm .ph.has-img{background:#111 !import
 #project.p-pinned .p-top{opacity:1;pointer-events:auto}
 .p-top b{font-weight:400;font-size:18px;letter-spacing:-.02em;cursor:pointer}
 .p-top b:hover{color:var(--acc)}
-.p-top a{font-size:11px;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.p-top a{font-size:11px;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:0;padding:3px 10px;white-space:nowrap}
 .p-top a:hover{background:var(--ink);color:var(--bg)}
 .p-secs{position:fixed;top:0;height:100vh;z-index:5;pointer-events:none;overflow:hidden;transition:opacity .5s}
 #project:not(.shown) .p-secs,#project:not(.shown) .p-top{opacity:0}

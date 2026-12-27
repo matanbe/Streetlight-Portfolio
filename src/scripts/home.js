@@ -1616,10 +1616,20 @@ function nxSet(p){
     setTimeout(() => toNextProject(+nx.dataset.next, nx.querySelector('.nx-name')).then(() => { NX.fired = false; NX.p = 0; projTop(); nxLanded(); }), 180);
   }
 }
-function nxIdle(){                 // let go before the end → the bar eases back
-  clearTimeout(NX.idle); cancelAnimationFrame(NX.raf);
-  NX.idle = setTimeout(function back(){ if (NX.fired || NX.p <= 0) return; nxSet(NX.p - .035); NX.raf = requestAnimationFrame(back); }, 520);
+// the bar glides to its target instead of jumping with each scroll event (same feel at any frame rate)
+function nxTo(v, tau = 110){
+  NX.t = Math.max(0, Math.min(1, v)); NX.tau = tau; if (NX.raf) return; let last = performance.now();
+  const step = now => { NX.raf = 0; if (NX.fired) return; const q = 1 - Math.exp(-Math.min(50, now - last) / NX.tau); last = now;
+    const p = NX.p + (NX.t - NX.p) * q; if (Math.abs(NX.t - p) < .004){ nxSet(NX.t); return; }
+    nxSet(p); NX.raf = requestAnimationFrame(step); };
+  NX.raf = requestAnimationFrame(step);
 }
+const nxNow = () => NX.raf ? NX.t : NX.p;
+function nxIdle(){                 // let go before the end → the bar eases back
+  clearTimeout(NX.idle);
+  NX.idle = setTimeout(() => { if (!NX.fired && NX.p > 0) nxTo(0, 320); }, matchMedia('(hover:none)').matches ? 1500 : 700);   // phones: time to lift the finger and swipe again
+}
+const NX_WHEEL = 1300, NX_SWIPE = .65;   // wheel distance that fills the bar · how much of it one finger swipe can fill (.65 → a swipe and a half; one alone never does it)
 function atEnd(){ return projEl.scrollTop >= projEl.scrollHeight - projEl.clientHeight - 2; }
 function nxDrive(dy, e){
   if (!projEl.classList.contains('shown') || busy || NX.fired || NX.lock) return;
@@ -1627,17 +1637,16 @@ function nxDrive(dy, e){
   if (!atEnd()) NX.endSince = 0;
   else if (dy > 0 && !e.touches){ const now = performance.now(); if (!NX.endSince) NX.endSince = now; if (now - NX.endSince < 450){ e.preventDefault(); return; } }
   if ((dy > 0 && atEnd()) || (dy < 0 && NX.p > 0)){
-    e.preventDefault(); cancelAnimationFrame(NX.raf);
-    nxSet(NX.p + dy / 1800); nxIdle();   // about twice the scroll it used to take, so it can't happen by accident
+    e.preventDefault(); nxTo(nxNow() + dy / NX_WHEEL); nxIdle();
   }
 }
 projEl.addEventListener('wheel', e => nxDrive(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY, e), {passive:false});
 let nxTouchY = null;
-projEl.addEventListener('touchstart', e => { nxTouchY = atEnd() ? e.touches[0].clientY : null; }, {passive:true});   // only a new swipe that starts at the end fills the bar (a flick that runs into the end doesn't)
-projEl.addEventListener('touchmove', e => { if (nxTouchY == null) return; const y = e.touches[0].clientY; nxDrive((nxTouchY - y) * 2.6, e); nxTouchY = y; }, {passive:false});
-// let go past halfway → it carries on to the next project
-projEl.addEventListener('touchend', () => { nxTouchY = null; if (NX.p >= .75 && !NX.fired){ clearTimeout(NX.idle); (function on(){ if (NX.fired) return; nxSet(NX.p + .06); if (!NX.fired) requestAnimationFrame(on); })(); } });
-addEventListener('keydown', e => { if (openIdx >= 0 && ['ArrowDown','PageDown',' '].includes(e.key) && atEnd()){ e.preventDefault(); nxSet(NX.p + .12); nxIdle(); } });
+projEl.addEventListener('touchstart', e => { NX.sw = 0; clearTimeout(NX.idle); if (NX.raf && NX.t < NX.p) nxTo(NX.p); nxTouchY = atEnd() ? e.touches[0].clientY : null; }, {passive:true});   // only a new swipe that starts at the end fills the bar (a flick that runs into the end doesn't)
+projEl.addEventListener('touchmove', e => { if (nxTouchY == null) return; const y = e.touches[0].clientY; let f = (nxTouchY - y) / 300; if (f > 0){ f = Math.min(f, NX_SWIPE - NX.sw); NX.sw += f; } nxDrive(f * NX_WHEEL, e); nxTouchY = y; }, {passive:false});
+// let go when it's nearly full → it carries on to the next project
+projEl.addEventListener('touchend', () => { nxTouchY = null; if (NX.p > 0 && !NX.fired) nxIdle(); if (nxNow() >= .88 && !NX.fired){ clearTimeout(NX.idle); nxTo(1); } });
+addEventListener('keydown', e => { if (openIdx >= 0 && ['ArrowDown','PageDown',' '].includes(e.key) && atEnd()){ e.preventDefault(); nxTo(nxNow() + .15); nxIdle(); } });
 
 
 // more-work table: red fill enters from the side the cursor came in, leaves toward where it goes
