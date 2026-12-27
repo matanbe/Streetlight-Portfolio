@@ -907,9 +907,9 @@ const HomeLamps = (function(){
       a2 = easeIO(clamp((scrollY - s1) / Math.max(1, s2 - s1)));
     }
     const midH = bigAbout * .8;
-    // phones: at the top the lamp stands in the space between the header and the opening line, its base above the text (not over it)
+    // phones and tablets: at the top the lamp stands in the space between the header and the opening line, its base above the text (not over it)
     let big0 = big, top0 = 50;
-    if (mob){ const it0 = document.getElementById('intro'); if (it0){ const k0 = clamp(scrollY / (innerHeight * .45)), iTop = it0.getBoundingClientRect().top + k0 * 80, hdr = 96, gap = 28;
+    if (innerWidth <= 1100){ const it0 = document.getElementById('intro'); if (it0){ const k0 = clamp(scrollY / (innerHeight * .45)), iTop = it0.getBoundingClientRect().top + k0 * 80, hdr = 96, gap = 28;
       big0 = Math.max(small, Math.min(big, iTop - gap - hdr)); top0 = (iTop - gap - big0 / 2) / innerHeight * 100; } }
     if (a1 <= 0){ h = lerp(big0, small, t); top = lerp(top0, ly, t); }
     else {
@@ -1860,11 +1860,12 @@ readParams(); phoneLayout(true); measure(); render();
     const zn = document.getElementById('aimZone');   // same limits as the drag clamp
     if (zn){ Object.assign(zn.style, {left: (r.left - .1 * r.width) + 'px', top: (r.top - .3 * r.height) + 'px', width: (1.2 * r.width) + 'px', height: (1.6 * r.height + 120) + 'px', opacity: op}); }
     const fx = document.getElementById('floorX');
-    // the X sits in the middle of the lamp's light pool on the pavement (follows the lamp on any screen size)
+    // the X sits on the pavement across the pole from the lamp's light pool (follows the lamp on any screen size)
     // measured once (and again on resize) — it stays put when the lamp changes
     // always the centre of the COBRA's pool (whichever lamp is up), taken at the top of the page — so it never moves when the lamp changes
     if (!xLocked && !swapping && scrollY < 4 && lampSvg.style.display !== 'none' && window.homeLampGeo && window.cobraPoolAt){
-      const c = cobraPoolAt(); if (c){ xLocked = true; X_AT = [(c[0] - r.left) / r.width, (c[1] - r.top) / r.height]; } }
+      const c = cobraPoolAt(), lr = lampSvg.getBoundingClientRect(); if (c){ xLocked = true; c[0] = lr.left + lr.right - c[0];   // on the dark side of the pole: the X is the page's own colour, so it only shows when someone drags the light over it
+        X_AT = [(c[0] - r.left) / r.width, (c[1] - r.top) / r.height]; } }
     if (fx){ fx.style.left = (r.left + X_AT[0] * r.width) + 'px'; fx.style.top = (r.top + X_AT[1] * r.height) + 'px'; fx.style.opacity = op; fx.style.pointerEvents = op > .2 ? 'auto' : 'none'; }
     requestAnimationFrame(draw);
   }

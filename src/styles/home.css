@@ -146,6 +146,7 @@ body.lamp-swap #beam{opacity:0 !important;transition:opacity .2s}
 #floorX svg{display:block;overflow:visible}
 #floorX line{stroke:var(--bg);stroke-width:5;stroke-linecap:square}
 #floorX.pop,#floorX2.pop{transform:scale(1.35)}
+html[data-theme="dusk"] #floorX line{opacity:.1;transition:opacity .25s} html[data-theme="dusk"] #floorX:hover line{opacity:1}   /* dusk: barely there until you're on it */
 #floorX2{position:fixed;left:0;top:0;width:60px;height:36px;margin:-18px 0 0 -30px;z-index:4455;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 #floorX2 svg{display:block;overflow:visible}
 #floorX2 line{stroke:var(--bg);stroke-width:5;stroke-linecap:square;transition:stroke .25s}
