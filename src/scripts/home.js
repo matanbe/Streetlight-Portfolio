@@ -341,7 +341,7 @@ const ids = {sx:'v-sx',sy:'v-sy',sz:'v-sz',gap:'v-gap',lift:'v-lift',scale:'v-sc
 function readParams(){
   for (const k in ids){ P[k] = +document.getElementById(k).value; document.getElementById(ids[k]).textContent = P[k]; }
   // phones: smaller cards, gentler zoom on the active one
-  if (matchMedia('(max-width:800px)').matches){ const m = Math.min(1, innerWidth / 560); P.sx *= m * .62; P.sy *= m * .62; P.sz *= m * .62; P.scale = (innerWidth - 48) / P.sx; P.gap *= .7; }   // phones: the active card fills the width (inside the page padding)
+  if (matchMedia('(max-width:800px)').matches){ const m = Math.min(1, innerWidth / 560); P.sx *= m * .62; P.sy *= m * .62; P.sz *= m * .62; P.scale = (innerWidth - 40) / P.sx; P.gap *= .7; }   // phones: the active card fills the width (inside the page padding)
   P.lane = document.querySelector('input[name=lane]:checked').value;
   P.exit = document.querySelector('input[name=exit]:checked').value;
   P.target = document.querySelector('input[name=target]:checked').value;

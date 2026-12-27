@@ -259,3 +259,19 @@ html.sl-red #top,html.sl-nav #top{view-transition-name:site-top}
   .site-foot .ft-r .soc{order:-1}
   .site-foot .ft-l{justify-content:center;color:var(--mute);font-size:.9em}
 }
+/* phones: 20px page edge everywhere (header, footer, sections, project pages, about, playground) */
+@media (max-width:800px){
+  :root{--gut:20px !important;--cgut:20px !important}
+  #more{padding-left:20px !important;padding-right:20px !important}
+  #about{padding-left:20px !important;padding-right:20px !important}
+  #about .ab-in{padding-left:0 !important;padding-right:0 !important}
+  #info{left:20px !important;right:20px !important}
+  #intro{width:calc(100vw - 40px) !important}
+  #project .p-grid{width:calc(100% - 40px) !important;grid-template-columns:minmax(0,1fr) !important}   /* nothing inside may push the column wider than the screen */
+  .p-bar,.p-body{padding-left:20px !important;padding-right:20px !important}
+  .hero-slot{margin-left:20px !important;margin-right:20px !important}
+  .p-back{left:20px !important}
+  .ab-in{padding-left:20px !important;padding-right:20px !important}
+  .ab-art{padding-left:20px !important;padding-right:20px !important}
+  #hint,#detail{left:20px !important}
+}
