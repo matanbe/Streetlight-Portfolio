@@ -28,19 +28,21 @@ export const slFilament = (() => {
   const lines = chars => { const L = []; let top = null; chars.forEach(c => { const y = Math.round(c.getBoundingClientRect().top);
       if (top === null || Math.abs(y - top) > 4){ L.push([]); top = y; } L[L.length - 1].push(c); }); return L; };
   let N = 0;
+  // rgb(…) or color(srgb …) (what a color-mix computes to) → [r, g, b]
+  const rgbOf = (s, d) => { const v = (s.match(/\d*\.?\d+/g) || []).slice(0, 3).map(Number); return v.length < 3 ? d : /^color\(/.test(s) ? v.map(x => Math.round(x * 255)) : v; };
   const prep = els => els.forEach(el => { if (!el._chars || !el._chars.length || !el.contains(el._chars[0])){ el._chars = wrap(el); el._n = N++; } el._chars.forEach(c => c.style.color = 'transparent'); });
-  const run = (els, delayOf) => {
+  const run = (els, delayOf, lineGap = T.line) => {   // lineGap: ms between lines (0 = all lines together)
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){}
     els.forEach(el => {
       if (!el._chars || !el._chars.length || !el.contains(el._chars[0])){ el._chars = wrap(el); el._n = N++; }
       el._chars.forEach(c => { c.getAnimations().forEach(a => a.cancel()); c.style.color = 'transparent'; });
     });
-    els.forEach((el, k) => { const t0 = delayOf(el, k), ink = (getComputedStyle(el).color.match(/\d+/g) || [27, 27, 27]).slice(0, 3).map(Number);
+    els.forEach((el, k) => { const t0 = delayOf(el, k), ink = rgbOf(getComputedStyle(el).color, [27, 27, 27]);
       lines(el._chars).forEach((line, li) => line.forEach((c, i) => {
         const r = Math.abs(Math.sin((li * 31 + i + el._n * 97) * 12.9898) * 43758.5453) % 1;
         const flick = r < F.share ? Array.from({length: Math.max(1, r < F.share / 2 ? F.dips - 1 : F.dips)}, (_, q) => [.07 + .085 * q + .03 * ((r * 7 + q * .37) % 1), F.depthMin + (F.depthMax - F.depthMin) * ((r * 13 + q * .61) % 1)]) : null;
-        const own = (getComputedStyle(c.parentElement).color.match(/\d+/g) || ink).slice(0, 3).map(Number);
-        c.animate(frames(own, flick), {duration: T.dur, delay: t0 + li * T.line + i * T.letter, fill: 'both'}).finished.then(() => { c.getAnimations().forEach(a => a.cancel()); c.style.color = ''; }).catch(() => {});
+        const own = rgbOf(getComputedStyle(c.parentElement).color, ink);
+        c.animate(frames(own, flick), {duration: T.dur, delay: t0 + li * lineGap + i * T.letter, fill: 'both'}).finished.then(() => { c.getAnimations().forEach(a => a.cancel()); c.style.color = ''; }).catch(() => {});
       })); });
   };
   run.prepare = els => { try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){} prep(els); };

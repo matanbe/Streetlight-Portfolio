@@ -681,6 +681,7 @@ const HomeLamps = (function(){
   const svg = document.getElementById('lamp');
   // fixed frame = union of every rotation, so the pole stays put while the head sweeps around
   let SPIN = 0; const SPIN_STEP = 0;   // extra turn added on every lamp change
+  let rising = false, poolIn = 1;   // the entrance
   let morphing = false, FLOOR = 1, STYLE = (() => { try { const s = sessionStorage.getItem('sl-lamp'); return ['cobra','classic','mushroom','double','post'].includes(s) ? s : 'cobra'; } catch(e){ return 'cobra'; } })(), ratio = 1, glow, pool, lastDeg = null, SINK = 0, FLICK = 1, swapping = false;
   const boxCache = {};
   const LAMP_SIZE = { mushroom: .9, post: .84, double: .88, globe: .9 };   // relative to the cobra (1)
@@ -706,6 +707,7 @@ const HomeLamps = (function(){
     deg = Math.round(deg); if (morphing || deg === lastDeg) return; lastDeg = deg;
     svg.innerHTML = HomeLamps.at(STYLE, deg).svg;
     glow = svg.querySelector('.glow'); pool = svg.querySelector('.pool');
+    if (rising){ glow.style.opacity = 0; pool.style.opacity = 0; }   // coming up at the entrance: no light yet
   }
   setAngle(0);
   // easter egg hook: swap the home lamp's style
@@ -937,7 +939,7 @@ const HomeLamps = (function(){
   (function tick(){
     on += (target - on) * .08;
     glow.style.opacity = (0.15 + 0.85*on*(0.92 + Math.random()*0.08)) * FLICK;
-    pool.style.opacity = 0.35 + 0.65*on;
+    pool.style.opacity = rising ? 0 : (0.35 + 0.65*on) * poolIn;
     requestAnimationFrame(tick);
   })();
   document.getElementById('lampOn').addEventListener('change', size);
@@ -945,6 +947,27 @@ const HomeLamps = (function(){
   addEventListener('scroll', size, {passive:true});
   addEventListener('resize', size);
   size();
+  // ---- arriving at the site: the lamp comes up out of the pavement, turning until it faces its spot, while the opening line heats up line
+  // by line; then the light flickers on and lands on "stand out". (index.astro decides when: first visit of the session, or a refresh)
+  const HR = document.documentElement;
+  if (HR.classList.contains('sl-arrive')) (async () => {
+    const p = document.querySelector('#intro p'), RISE = 1500, TURN = 2100, FROM = -540, done = () => HR.classList.remove('sl-arrive', 'sl-arrive-dark');
+    const out = k => 1 - Math.pow(1 - k, 3), out4 = k => 1 - Math.pow(1 - k, 4);
+    swapping = true; rising = true; document.body.classList.add('lamp-swap'); FLICK = 0; SINK = 1; SPIN = FROM; size();
+    try {
+      if (document.fonts) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]);   // the line breaks depend on the font
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (scrollY > 60) return;                                                                              // refreshed further down the page: no entrance
+      slFilament.prepare([p]); done(); HR.classList.add('sl-arrive-dark');                                    // letters are hidden one by one now
+      const n = Math.max(1, Math.round(p.offsetHeight / parseFloat(getComputedStyle(p).lineHeight)));
+      slFilament([p], () => 150, Math.min(240, 1300 / n));
+      await anim(TURN, k => { SINK = 1 - out(Math.min(1, k * TURN / RISE)); SPIN = FROM * (1 - out4(k)); size(); });
+    } finally {
+      SINK = 0; SPIN = 0; rising = false; poolIn = 0; size(); document.body.classList.remove('lamp-swap'); swapping = false; done();
+      // the bulb catches: on, off, on
+      await anim(420, k => { FLICK = k < .18 ? .8 : k < .36 ? .1 : k < .5 ? .7 : k < .62 ? .3 : k; poolIn = k; }); FLICK = poolIn = 1;
+    }
+  })();
 })();
 // ---------- save / load parameters ----------
 const STORE_KEY = 'iso-cubes-params-v1';

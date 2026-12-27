@@ -24,6 +24,14 @@ const testimonials = (await getTestimonials()).map(({ id, order, ...t }) => t);
 const SL = { projects, cases, heroCount: hero.length, testimonials, clients: (await getSettings()).clients, moreRows, morePv, moreLinks };
 ---
 <Base bare footer={false}>
+  <script slot="head" is:inline>
+    // the entrance plays on the first visit of a session and on a refresh, not on every way back from another page.
+    // the opening line and the lamp are out of sight from the first paint; the timeout is only a safety net if the script never runs
+    try { var nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+      if (!location.hash && (nav === 'reload' || !sessionStorage.getItem('sl-arrived')) && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        document.documentElement.classList.add('sl-arrive'); setTimeout(function(){ document.documentElement.classList.remove('sl-arrive'); }, 4000); }
+      sessionStorage.setItem('sl-arrived', '1'); } catch(e){}
+  </script>
   <Reel slot="brand" />
   <HomeBody />
   <script is:inline define:vars={{ SL }}>window.__SL = SL;</script>

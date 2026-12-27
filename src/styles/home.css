@@ -128,6 +128,11 @@ body.over-snap{cursor:pointer}
 #intro{position:fixed;left:50%;top:50%;width:min(calc(clamp(20px,2.9vw,48px) * 15),calc(100vw - 48px));transform:translate(-50%,-50%);z-index:4400;pointer-events:none;will-change:opacity,transform}
 #intro p{font-size:clamp(20px,2.9vw,48px);line-height:1.16;letter-spacing:-.03em;color:var(--ink);font-weight:400}
 #intro em{font-style:normal}
+/* the entrance (see "arriving at the site" in home.js) */
+html.sl-arrive #intro p{visibility:hidden}
+html.sl-arrive #beam,html.sl-arrive .aim,html.sl-arrive #floorX,html.sl-arrive-dark #beam,html.sl-arrive-dark .aim,html.sl-arrive-dark #floorX{opacity:0 !important}
+#beam{transition:opacity .5s ease}
+html.sl-arrive-dark #intro .w.lit{color:inherit}
 #intro .w{transition:color .35s ease}
 #intro .w.lit{color:var(--acc)}
 #beam{position:fixed;inset:0;width:100vw;height:100vh;z-index:4450;pointer-events:none;overflow:visible}
