@@ -57,8 +57,7 @@ body.in-tail #stage{opacity:0}
 /* ---------- phones ---------- */
 @media (max-width:800px){
   #reel{display:none !important}
-  #stage{transform:translateY(-12vh)}   /* the active card sits above the project text */
-  #info{left:24px !important;right:24px;width:auto !important;top:auto !important;bottom:28px;transform:none !important}
+  #info{left:20px !important;right:20px;width:auto !important;top:var(--info-top,60vh) !important;bottom:auto;transform:none !important}   /* always right under the card (phoneLayout in home.js) */
   #info h2{font-size:clamp(30px,9vw,40px) !important}
   html body .p-now,html body .p-now .n-in{width:auto !important;max-width:none !important;left:auto !important}
   #more .m-row{grid-template-columns:1fr auto 14px !important;column-gap:16px}
@@ -79,14 +78,9 @@ body.in-tail #stage{opacity:0}
   .p-main{display:contents}   /* phones: hero image first, then the title + text, then the slides */
   .p-main .hero-slot{order:-1}
   .rolo{height:min(400px,58vh) !important;touch-action:pan-y !important}   /* page still scrolls over it; a tap turns a card */
-  .rolo .knob1{touch-action:none}   /* turning the knob doesn't scroll the page */
-  .rolo .knob1,.rolo .knob1 .rot{background:var(--acc) !important}   /* phones: the knob is all red, its dots black, so it reads as the thing to turn */
-  .rolo .knob1 i{background:var(--ink) !important}
-  .rolo .disc .rot::before{background:var(--ink) !important}
-  .rolo .card,.rolo .disc,.rolo .fc,.rolo .cyl,.rolo .lside,.rolo .k-hole{border-width:2px !important}   /* the rolodex is drawn small here: stronger lines so none drop out */
-  .rolo .axle{border-top-width:2px}
-  .rolo .spring path{stroke-width:1.8}
-  .rolo svg.leg path.st{stroke-width:2.6}
+  .rolo.flat2d canvas{position:absolute;display:block;max-width:none}   /* rolodex-phone.js */
+  .rolo.flat2d .k-hit{position:absolute;border-radius:50%;touch-action:none}   /* turning the knob doesn't scroll the page */
+  .rolo.flat2d .probe{position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:0;height:0;overflow:hidden}
   .s-cap{display:grid;gap:4px;margin-top:12px;font-size:13px;line-height:1.5}
   .s-cap b{font-weight:400;font-size:15px;color:var(--ink)}
   .s-cap span{color:var(--ink)}   /* phones: the text over each part in black, like the project's own text */

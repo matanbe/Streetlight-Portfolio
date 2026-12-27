@@ -1,3 +1,4 @@
+import { mountRolodexPhone } from './rolodex-phone.js';
 // The home page: cubes along the street, the lamp + its light, More work, About, the project overlay. Ported from the prototype.
 import { slFilament } from './filament.js';
 import { previewFollow, initLogo } from './site.js';
@@ -111,7 +112,7 @@ function mount(g, start = 0, hl = -1){   // hl: the testimonial for this project
   // Matan's tuned rolodex (from the Rolodex tests page); a newer save in this browser still wins while tuning
   let saved = {"cards":39,"spacing":13,"openTilt":-10,"backStart":16,"frontFall":90,"hang":3.6,"backLimit":94,"rail":37,"cardW":360,"cardH":208,"pad":21,"quote":16,"name":13,"tag":10,"avatar":35,"axle":26,"axleLine":1.5,"axleRings":7,"collar":8,"collarW":13,"legH":64,"legW":53,"legT":17,"knob":80,"knobT":11,"ridges":24,"knobY":0,"legY":0,"scale":1.21,"offX":0,"offY":10,"stiff":0.04,"damp":0.55,"wheel":250,"wheelGap":170,"drag":70}; try { Object.assign(saved, (JSON.parse(localStorage.getItem('testimonial-rolodex-params-v1') || '{}') || {}).r7 || {}); } catch(e){}
   const P = {...DEF, ...saved};
-  if (innerWidth <= 800){ P.cards = Math.min(P.cards, 14); P.rail = Math.min(P.rail, 20); }   // phones: a shorter rolodex so it all fits
+  if (innerWidth <= 800) return mountRolodexPhone(g, { T: RX.pool(), P: {...P, rail: Math.min(P.rail, 20)}, start, hl, cardHTML: RX.cardHTML });   // phones: drawn on a canvas
   const rig = g.querySelector('.rig'), pool = RX.pool(), M = pool.length;
   const st = { a:start, v:0, target:start, raf:0 };
   let cards = [], dots = [];
@@ -369,7 +370,7 @@ const ISO_X = -35.264, ISO_Y = 45;
 
 let A = [];          // scrollY at which each section is centered
 function measure(){
-  const vh = innerHeight;
+  const vh = PH.on && PH.vh ? PH.vh : innerHeight;   // phones: the fixed page height, so the browser bar opening doesn't nudge the cards
   A = secEls.map(el => el.offsetTop + el.offsetHeight/2 - vh/2);
 }
 
@@ -384,6 +385,22 @@ function laneL(s){
   return i + smooth(t);
 }
 
+// phones: header, lamp, card and text share one fixed layout, the same for every project. It is worked out once from the smallest
+// screen height (100svh) and the longest project text, so nothing moves when the browser bar opens/closes or the text changes.
+const PH = { on:false, w:0, cy:0, lampY:0, lampH:110 };
+function phoneLayout(force){
+  PH.on = innerWidth <= 800; if (!PH.on) return;
+  if (!force && PH.w === innerWidth) return; PH.w = innerWidth;
+  const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden'; document.body.appendChild(probe);
+  const S = probe.offsetHeight || innerHeight; probe.style.height = '100vh'; PH.vh = probe.offsetHeight; probe.remove();
+  const m = info.cloneNode(false); m.style.visibility = 'hidden'; document.body.appendChild(m); let textH = 0;
+  PROJECTS.slice(0, N).forEach((pr, i) => { m.innerHTML = homeInfoHTML(i); textH = Math.max(textH, m.offsetHeight); }); m.remove();
+  const HEAD = 84, GAP = 28, h = P.sz * P.scale, free = S - HEAD - GAP - textH - GAP - h;
+  const zone = Math.max(16, free <= 150 ? free : 150 + (free - 150) * .5);   // the lamp's room, between the header and the card
+  PH.cy = HEAD + zone + h / 2; PH.lampY = HEAD + zone / 2; PH.lampH = zone < 70 ? 0 : Math.min(110, zone - 24);   // very short screens: no lamp here
+  document.documentElement.style.setProperty('--info-top', Math.round(HEAD + zone + h + GAP) + 'px');
+}
+
 function render(){
   allSecs.forEach((sec,k)=>{ pctEls[k].textContent = (sec.getBoundingClientRect().top / innerHeight * 100).toFixed(0) + '%'; });
   const W = innerWidth, H = innerHeight;
@@ -393,7 +410,7 @@ function render(){
   let dx, dy;
   if (P.lane === 'iso'){ dx = Math.cos(Math.PI/6); dy = -Math.sin(Math.PI/6); }
   else { const m = Math.hypot(W,H); dx = W/m; dy = -H/m; }
-  const fx = W/2, fy = H/2;
+  const fx = W/2, fy = PH.on ? PH.cy : H/2;
 
   // guides
   const far = Math.hypot(W,H);
@@ -453,7 +470,8 @@ function render(){
 
 let raf = 0;
 addEventListener('scroll', ()=>{ if(!raf) raf = requestAnimationFrame(()=>{ raf=0; render(); }); }, {passive:true});
-addEventListener('resize', ()=>{ measure(); render(); });
+addEventListener('resize', ()=>{ phoneLayout(); measure(); render(); });
+if (document.fonts) document.fonts.ready.then(() => { phoneLayout(true); render(); });
 
 // ---------------- street lamp kit — hairline iso lamps in several styles ----------------
 // LampKit.get(style, dir) → {svg, minX, minY, w, h}; dir 0..3 = arm along one of the 4 street directions.
@@ -867,12 +885,12 @@ const HomeLamps = (function(){
   const easeIO = t => t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
   function size(){
     const mob = innerWidth <= 800;
-    const small = mob ? 110 : 170, big = mob ? Math.min(innerHeight * .5, 400) : Math.min(innerHeight * .66, 560);
+    const small = mob ? PH.lampH : 170, big = mob ? Math.min(innerHeight * .5, 400) : Math.min(innerHeight * .66, 560);
     const t = easeIO(clamp(scrollY / (innerHeight * .6)));            // 0 at the top of the page → 1 after ~60% of a screen
     const mo = document.getElementById('more'), ab = document.getElementById('about');
     // tail: 0 when the list starts entering → 1 when About is settled
     const q0 = mo ? clamp((scrollY + innerHeight - mo.offsetTop) / Math.max(1, (ab.offsetTop - mo.offsetTop) + innerHeight * .2)) : 0;
-    const ly = +document.getElementById('lampY').value;
+    const ly = mob && PH.cy ? PH.lampY / innerHeight * 100 : +document.getElementById('lampY').value;
     const bigAbout = mob ? Math.min(innerHeight * .4, 336) : Math.min(innerHeight * .82, 720);   // phones: smaller at the end so its base stays above the footer
     let h, top, left = 50, op = 1;
     // tail, in two legs:
@@ -1733,7 +1751,7 @@ function fillStrip(first){
 fillStrip(true);
 setInterval(() => { cIdx = (cIdx + (innerWidth <= 800 ? 3 : 5)) % CLIENTS.length; fillStrip(false); }, 2800);   // phones show 3
 
-readParams();
+readParams(); phoneLayout(true); measure(); render();
 
 // ---------------- opening line: the lamp lights the words; drag the red crosshair to aim it ----------------
 (() => {
@@ -2083,18 +2101,3 @@ html[data-theme="dusk"] .wrap.on .hl{--hairline-hi:${P.acc}}`;
       slFilament(parts, el => el.matches('p') ? 260 : 0); }, {threshold: .35});
     io.observe(document.getElementById('about')); }
 }
-
-// phones: the active card sits just above the project text (one unit with it), not up by the lamp; follows the text's height per project
-(() => {
-  if (!matchMedia('(max-width:800px)').matches) return;
-  const st = document.getElementById('stage'), info = document.getElementById('info'); if (!st || !info) return;
-  st.style.transition = 'opacity .5s ease, transform .45s cubic-bezier(.7,0,.2,1)';
-  let y = 0;
-  const place = () => { const top = info.getBoundingClientRect().top; if (!top) return;
-    // the biggest card on screen is the active one: move the stage so its bottom ends 32px above the text
-    const f = [...st.querySelectorAll('.face')].map(e => e.getBoundingClientRect()).filter(b => b.width > 0 && b.bottom > 0 && b.top < innerHeight).sort((a, b) => b.width * b.height - a.width * a.height)[0];
-    if (!f || +getComputedStyle(info).opacity < .5) return;
-    const cur = new DOMMatrix(getComputedStyle(st).transform).m42, d = Math.round(top - 32 - f.bottom); if (Math.abs(d) < 2) return;
-    y = Math.round(cur + d); st.style.transform = `translateY(${y}px)`; };
-  new ResizeObserver(place).observe(info); addEventListener('resize', place); addEventListener('scroll', () => { (place.t || []).forEach(clearTimeout); place.t = [150, 700, 1400].map(ms => setTimeout(place, ms)); }, {passive: true});   // again once the cards have settled setTimeout(place, 600);
-})();
