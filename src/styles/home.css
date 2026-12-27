@@ -415,6 +415,7 @@ html[data-theme="dusk"] .rolo .card.proj .nm .ph{border-color:#111;color:#111}
 .rolo .ph b{position:absolute;inset:0;background:currentColor;-webkit-mask:var(--ph) center/cover no-repeat;mask:var(--ph) center/cover no-repeat}
 .p-rolo{margin-top:96px;position:relative}
 .p-rolo .rolo{width:100%;margin:0 auto}
+@media (max-width:800px){.p-rolo{margin-top:40px}.p-main .p-next{margin-top:56px !important}}   /* phones: less empty space around the rolodex */
 .p-rolo .r-lbl{color:var(--mute);margin-bottom:-20px}
 .p-rolo .r-lbl b{color:var(--acc);font-weight:400;margin-right:8px}
 #reel{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
