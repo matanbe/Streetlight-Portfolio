@@ -19,7 +19,7 @@ const tagHTML = `${letters(t1)}<br>${letters('be ' + t2)}`;
 ---
 <div id="mnav" aria-hidden="true" inert>
   <ul class="mn-links">
-    {LINKS.map((l, k) => <li><a href={l.href} style={`--k:${k}`} aria-current={cur(l.href)}><span>{l.label}</span><small>{String(k + 1).padStart(2, '0')}</small></a></li>)}
+    {LINKS.map((l, k) => <li><a href={l.href} style={`--k:${k}`} aria-current={cur(l.href)}><span>{l.label}</span></a></li>)}
   </ul>
   <div class="mn-foot">
     <button class="mn-contact" type="button">Let’s talk <span>→</span></button>

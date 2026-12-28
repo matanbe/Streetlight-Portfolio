@@ -744,7 +744,7 @@ if (document.fonts) document.fonts.ready.then(relight); addEventListener('load',
       to.style.opacity = ''; to.getAnimations().forEach(x => x.cancel()); busy = false; };
     b.addEventListener('click', () => { if (busy) return; const on = b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', on); on ? swap(A, L) : swap(L, A); }); }
-  const C = ["Amazon", "Taboola", "Aisap", "Second Nature", "Kovrr", "Superwise", "Showdigs", "Commcrete", "Cyber-Ridge", "Chiral Energy", "Kayma", "Content Lab", "Cognit", "Traffilog", "Buildin", "B-summit", "N1 Agency", "Ecsite", "National Library of Israel", "SPNI", "Davidson Institute", "SpaceIL", "TALI Foundation", "Bloomfield Science Museum"], slots = [...document.querySelectorAll('.strip .slot')]; let next = slots.length, k = 0;
+  const C = ["Amazon", "Taboola", "Aisap", "Second Nature", "Kovrr", "Superwise", "Showdigs", "Commcrete", "Cyber-Ridge", "Chiral Energy", "Kayma", "Content Lab", "Cognit", "Traffilog", "Buildin", "B-summit", "N1 Agency", "Ecsite", "National Library of Israel", "SPNI", "Davidson Institute", "SpaceIL", "TALI Center", "Bloomfield Science Museum"], slots = [...document.querySelectorAll('.strip .slot')]; let next = slots.length, k = 0;
   // all five roll to the next five names at once
   setInterval(() => { slots.forEach(slot => { const old = slot.querySelector('.lg'), nu = document.createElement('span');
       nu.className = 'lg in'; nu.textContent = C[next++ % C.length]; slot.appendChild(nu);
