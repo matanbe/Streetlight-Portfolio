@@ -80,8 +80,10 @@ export function mountRolodexPhone(g, { T, P, start = 0, hl = -1, cardHTML }){
     cx.fillStyle = L.phBg; if (!/, 0\)$|transparent/.test(L.phBg)) cx.fillRect(P.pad, y, s, s);
     if (im) cx.drawImage(im, P.pad, y, s, s);
     else if (!t.photo){ cx.fillStyle = L.name; cx.font = `11px ${S.font}`; cx.textAlign = 'center'; cx.fillText(t.ini, P.pad + s / 2, y + s / 2 + 4); cx.textAlign = 'left'; }
-    cx.font = `${P.name}px ${S.font}`; cx.fillStyle = L.name; cx.fillText(t.name, P.pad + s + 10, y + 14);
-    cx.font = `11px ${S.font}`; cx.fillStyle = L.role; cx.fillText(t.role, P.pad + s + 10, y + 30);
+    // a long role breaks into two lines instead of running off the card
+    cx.font = `11px ${S.font}`; const room = W - 2 * P.pad - s - 10, rl = ['']; t.role.split(' ').forEach(w => { const l = rl[rl.length - 1]; l && cx.measureText(l + ' ' + w).width > room ? rl.push(w) : rl[rl.length - 1] = l ? l + ' ' + w : w; });
+    const up = rl.length > 1 ? 4 : 0; cx.fillStyle = L.role; rl.forEach((l, n) => cx.fillText(l, P.pad + s + 10, y + 30 - up + n * 13));
+    cx.font = `${P.name}px ${S.font}`; cx.fillStyle = L.name; cx.fillText(t.name, P.pad + s + 10, y + 14 - up);
     cx.restore(); cx.globalAlpha = 1;
   }
   // the knob; m moves it about (x, y, z → x, y, z) once it has come off, by default it sits on its side of the axle
