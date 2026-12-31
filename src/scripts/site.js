@@ -1,6 +1,4 @@
 // Site-wide behaviour: day / dusk switch, the wordmark, direction-aware wipes, table rows, the mobile menu.
-import lottie from 'lottie-web/build/player/lottie_light';
-import LOGO from '../assets/logo-lottie.json';
 import { initDuskLight } from './dusk-light.js';
 
 const root = document.documentElement;
@@ -24,8 +22,14 @@ window.slSetTheme = (dusk, x = innerWidth / 2, y = innerHeight / 2) => {
 };
 
 // ---------- the wordmark: plays forward on hover, back on leave ----------
-export function initLogo(el){
+// its first frame is a plain svg in the page; the animated one is only fetched once the page has loaded, and only where there is a pointer to hover with
+const STILL = document.querySelector('.lt-static')?.outerHTML || '', HOVER = matchMedia('(hover:hover)').matches;
+const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, {once: true}));
+export async function initLogo(el){
   if (el._lt) return; el._lt = true;
+  if (!el.firstElementChild) el.innerHTML = STILL;
+  if (!HOVER) return;
+  await loaded; const [{default: lottie}, {default: LOGO}] = await Promise.all([import('lottie-web/build/player/lottie_light'), import('../assets/logo-lottie.json')]);
   const a = lottie.loadAnimation({container: el, renderer: 'svg', loop: false, autoplay: false,
     animationData: JSON.parse(JSON.stringify(LOGO)), rendererSettings: {preserveAspectRatio: 'xMidYMid meet'}});
   a.addEventListener('DOMLoaded', () => { a.goToAndStop(0, true); el.querySelectorAll('.lt-static').forEach(x => x.remove()); });

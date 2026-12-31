@@ -129,7 +129,8 @@ body.over-snap{cursor:pointer}
 #intro p{font-size:clamp(20px,2.9vw,48px);line-height:1.16;letter-spacing:-.03em;color:var(--ink);font-weight:400}
 #intro em{font-style:normal}
 /* the entrance (see "arriving at the site" in home.js) */
-html.sl-arrive #intro p{visibility:hidden}
+html.sl-arrive #intro#intro p{color:color-mix(in srgb,var(--ink) 12%,transparent)}   /* unlit: faint from the first paint (UNLIT in home.js) */
+html.sl-arrive #intro#intro p *{color:inherit !important}
 html.sl-arrive #beam,html.sl-arrive .aim,html.sl-arrive #floorX,html.sl-arrive-dark #beam,html.sl-arrive-dark .aim,html.sl-arrive-dark #floorX{opacity:0 !important}
 #beam{transition:opacity .5s ease}
 html.sl-arrive-dark #intro .w.lit{color:inherit}

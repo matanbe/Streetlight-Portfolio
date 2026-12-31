@@ -317,12 +317,15 @@ const cubes = SECTIONS.map((s,i)=>{
   return {wrap:w, cube:w.querySelector('.cube'), shadow:w.querySelector('.shadow')};
 });
 // the CMS hero image on the card's face (the flying hero picks it up from here too)
-cubes.forEach((c, i) => { const H = PROJECTS[i] && PROJECTS[i].hero; if (!H) return;
+const setTop = () => cubes.forEach((c, i) => { const H = PROJECTS[i] && PROJECTS[i].hero; if (!H) return;
   const top = c.wrap.querySelector('.f-top'); top.classList.add('img'); top.innerHTML = '';
   if (!H.video){ top.style.backgroundImage = `url('${sbm(H.url, 800)}')`; return; }
   // a video hero: its poster (a frame) until the card is active — then it plays; inactive again = it just pauses where it is
-  if (H.poster) top.style.backgroundImage = `url('${H.poster}')`;
-  top.innerHTML = `<video class="cv" muted loop playsinline preload="none" data-src="${H.url}"${H.poster ? ` poster="${H.poster}"` : ''}></video>`; });
+  const po = innerWidth <= 800 && H.posterS || H.poster;   // phones: a small poster
+  if (po) top.style.backgroundImage = `url('${po}')`;
+  top.innerHTML = `<video class="cv" muted loop playsinline preload="none" data-src="${H.url}"${po ? ` poster="${po}"` : ''}></video>`; });
+// phones: the cards are further down the page, so their images wait until the page itself has loaded (a link straight to a project doesn't wait)
+if (innerWidth > 800 || document.readyState === 'complete' || location.hash) setTop(); else addEventListener('load', setTop, {once: true});
 // seek once the video knows its length (a seek before that is ignored); '#t=5' on the URL = start (and poster) at 5s
 const seekTo = (v, t) => { if (!(t > 0)) return; if (v.readyState >= 1) v.currentTime = t; else v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, {once: true}); };
 const startAt = u => +((/#t=([\d.]+)/.exec(u || '') || [])[1] || 0);
@@ -951,16 +954,17 @@ const HomeLamps = (function(){
   // by line; then the light flickers on and lands on "stand out". (index.astro decides when: first visit of the session, or a refresh)
   const HR = document.documentElement;
   if (HR.classList.contains('sl-arrive')) (async () => {
-    const p = document.querySelector('#intro p'), RISE = 1500, TURN = 2100, FROM = -540, done = () => HR.classList.remove('sl-arrive', 'sl-arrive-dark');
+    const p = document.querySelector('#intro p'), RISE = 1500, TURN = 2100, FROM = -540, UNLIT = .12,   // UNLIT: the line is there from the first paint, faint, before it heats up (same value in home.css)
+      done = () => HR.classList.remove('sl-arrive', 'sl-arrive-dark');
     const out = k => 1 - Math.pow(1 - k, 3), out4 = k => 1 - Math.pow(1 - k, 4);
     swapping = true; rising = true; document.body.classList.add('lamp-swap'); FLICK = 0; SINK = 1; SPIN = FROM; size();
     try {
       if (document.fonts) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]);   // the line breaks depend on the font
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       if (scrollY > 60) return;                                                                              // refreshed further down the page: no entrance
-      slFilament.prepare([p]); done(); HR.classList.add('sl-arrive-dark');                                    // letters are hidden one by one now
+      slFilament.prepare([p], UNLIT); done(); HR.classList.add('sl-arrive-dark');                                    // letters are hidden one by one now
       const n = Math.max(1, Math.round(p.offsetHeight / parseFloat(getComputedStyle(p).lineHeight)));
-      slFilament([p], () => 150, Math.min(240, 1300 / n));
+      slFilament([p], () => 150, Math.min(240, 1300 / n), UNLIT);
       await anim(TURN, k => { SINK = 1 - out(Math.min(1, k * TURN / RISE)); SPIN = FROM * (1 - out4(k)); size(); });
     } finally {
       SINK = 0; SPIN = 0; rising = false; poolIn = 0; size(); document.body.classList.remove('lamp-swap'); swapping = false; done();

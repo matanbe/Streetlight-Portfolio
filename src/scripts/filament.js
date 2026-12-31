@@ -8,11 +8,11 @@ export const slFilament = (() => {
   // dusk theme: the same curve, but the hot light is our dusk orange (lighter) and it cools into the dusk text colour (white)
   const DUSK_HOT = [253, 189, 78];   // #fdbd4e — the dusk accent (as on the live site)
   const dusk = () => document.documentElement.dataset.theme === 'dusk';
-  const frames = (ink, flick) => { const out = [], dk = dusk();
+  const frames = (ink, flick, base = 0) => { const out = [], dk = dusk();
     for (let i = 0; i <= 40; i++){ const t = i / 40, heat = ss(0, H.hot, t), cool = ss(H.cool, 1, t);
       let f = 1; if (flick) flick.forEach(([at, d]) => f -= d * (1 - ss(0, .022, Math.abs(t - at)))); f = Math.max(f, 0);
       const g = glow(heat).map(v => v * f), a = Math.max(...g), hot = a > 0 ? (dk ? DUSK_HOT : g.map(v => v / a * 255)) : [0, 0, 0];
-      const col = hot.map((v, j) => Math.round(v + (ink[j] - v) * cool)), al = a + (1 - a) * cool;
+      const col = hot.map((v, j) => Math.round(v + (ink[j] - v) * cool)), al = Math.max(base, a + (1 - a) * cool); if (a < base && cool === 0) col.splice(0, 3, ...ink);   // base: how much of it shows while it is still cold
       const halo = Math.min(1, heat * heat * (1 - cool) * f * G.halo), hc = dk ? DUSK_HOT : glow(heat).map(v => Math.round(Math.min(1, v) * 255));
       out.push({offset: t, color: `rgba(${col.join(',')},${al.toFixed(3)})`,
         textShadow: `0 0 ${G.inner}em rgba(${hc.join(',')},${(halo * G.innerA).toFixed(3)}), 0 0 ${G.outer}em rgba(${hc.join(',')},${(halo * G.outerA).toFixed(3)})`}); }
@@ -30,21 +30,22 @@ export const slFilament = (() => {
   let N = 0;
   // rgb(…) or color(srgb …) (what a color-mix computes to) → [r, g, b]
   const rgbOf = (s, d) => { const v = (s.match(/\d*\.?\d+/g) || []).slice(0, 3).map(Number); return v.length < 3 ? d : /^color\(/.test(s) ? v.map(x => Math.round(x * 255)) : v; };
-  const prep = els => els.forEach(el => { if (!el._chars || !el._chars.length || !el.contains(el._chars[0])){ el._chars = wrap(el); el._n = N++; } el._chars.forEach(c => c.style.color = 'transparent'); });
-  const run = (els, delayOf, lineGap = T.line) => {   // lineGap: ms between lines (0 = all lines together)
+  const unlit = (el, base) => base ? `rgba(${rgbOf(getComputedStyle(el).color, [27, 27, 27]).join(',')},${base})` : 'transparent';
+  const prep = (els, base) => els.forEach(el => { if (!el._chars || !el._chars.length || !el.contains(el._chars[0])){ el._chars = wrap(el); el._n = N++; } el._chars.forEach(c => c.style.color = unlit(el, base)); });
+  const run = (els, delayOf, lineGap = T.line, base = 0) => {   // lineGap: ms between lines (0 = all lines together)
     try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){}
     els.forEach(el => {
       if (!el._chars || !el._chars.length || !el.contains(el._chars[0])){ el._chars = wrap(el); el._n = N++; }
-      el._chars.forEach(c => { c.getAnimations().forEach(a => a.cancel()); c.style.color = 'transparent'; });
+      el._chars.forEach(c => { c.getAnimations().forEach(a => a.cancel()); c.style.color = unlit(el, base); });
     });
     els.forEach((el, k) => { const t0 = delayOf(el, k), ink = rgbOf(getComputedStyle(el).color, [27, 27, 27]);
       lines(el._chars).forEach((line, li) => line.forEach((c, i) => {
         const r = Math.abs(Math.sin((li * 31 + i + el._n * 97) * 12.9898) * 43758.5453) % 1;
         const flick = r < F.share ? Array.from({length: Math.max(1, r < F.share / 2 ? F.dips - 1 : F.dips)}, (_, q) => [.07 + .085 * q + .03 * ((r * 7 + q * .37) % 1), F.depthMin + (F.depthMax - F.depthMin) * ((r * 13 + q * .61) % 1)]) : null;
         const own = rgbOf(getComputedStyle(c.parentElement).color, ink);
-        c.animate(frames(own, flick), {duration: T.dur, delay: t0 + li * lineGap + i * T.letter, fill: 'both'}).finished.then(() => { c.getAnimations().forEach(a => a.cancel()); c.style.color = ''; }).catch(() => {});
+        c.animate(frames(own, flick, base), {duration: T.dur, delay: t0 + li * lineGap + i * T.letter, fill: 'both'}).finished.then(() => { c.getAnimations().forEach(a => a.cancel()); c.style.color = ''; }).catch(() => {});
       })); });
   };
-  run.prepare = els => { try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){} prep(els); };
+  run.prepare = (els, base) => { try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){} prep(els, base); };
   return run;
 })();
